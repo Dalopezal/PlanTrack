@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLANTRACK · Plan de Trabajo Excelencia Operacional</title>
+<style>
+:root{
+  --red:#DA452B;--lime:#C2D557;--teal:#257290;--teal-d:#1C5A72;--teal-s:#E8F1F4;
+  --lime-d:#8FA52E;--lime-s:#F3F7E2;--red-s:#FBEAE6;
+  --ink:#1D2326;--ink2:#3A4448;--muted:#6E7A7F;--line:#E4E8E6;--line2:#EEF1EF;
+  --bg:#F6F7F5;--card:#FFFFFF;
+  --ok:#3E8E41;--ok-s:#E9F4E6;--warn:#C98A12;--warn-s:#FCF3DF;--bad:#C93C24;--bad-s:#FBE9E5;
+  --info:#257290;--info-s:#E8F1F4;--mute:#8A9497;--mute-s:#F0F2F1;
+  --r:14px;--sh:0 1px 2px rgba(20,30,35,.04),0 6px 18px rgba(20,30,35,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--teal);text-decoration:none}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ico.sm{width:15px;height:15px}.ico.lg{width:22px;height:22px}
+[hidden]{display:none!important}
+
+.lg-wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F8F9F7;overflow:hidden}
+.stripe{position:absolute;left:-30%;width:160%;height:190px;transform:rotate(-15deg);pointer-events:none}
+.st1{top:6%;background:linear-gradient(90deg,rgba(218,69,43,.24),rgba(218,69,43,.10) 45%,rgba(218,69,43,.02) 80%)}
+.st2{top:63%;height:150px;background:linear-gradient(90deg,rgba(194,213,87,.32),rgba(194,213,87,.18) 50%,rgba(194,213,87,.04) 85%)}
+.st3{top:86%;height:200px;background:linear-gradient(90deg,rgba(37,114,144,.04),rgba(37,114,144,.14) 50%,rgba(37,114,144,.26))}
+.lg-card{position:relative;width:440px;max-width:calc(100% - 32px);background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(30,40,45,.10),0 2px 6px rgba(30,40,45,.04);padding:46px 40px 32px;text-align:center;overflow:hidden}
+.tribar{position:absolute;top:0;left:0;right:0;height:5px;display:flex}
+.tribar i{flex:1}.tribar i:nth-child(1){background:var(--red)}.tribar i:nth-child(2){background:var(--lime)}.tribar i:nth-child(3){background:var(--teal)}
+.lg-logo{display:flex;justify-content:center;margin-bottom:26px}
+.lg-sep{height:1px;background:var(--line);margin:0 0 26px}
+.lg-kicker{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+.lg-title{font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:800;letter-spacing:.01em;margin:4px 0 10px}
+.lg-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.btn-ms{width:100%;height:50px;border:1px solid #B9BFC2;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600;color:var(--ink2);font-size:15px;transition:.15s}
+.btn-ms:hover{background:#F7F9F8;border-color:#8E979B}
+.btn-ms.busy{pointer-events:none;opacity:.7}
+.lg-note{display:flex;gap:10px;text-align:left;color:var(--muted);font-size:12.5px;margin:18px 4px 22px}
+.lg-note .ico{margin-top:1px;color:#7f898d}
+.lg-link{font-weight:600;font-size:13.5px;color:var(--teal-d);border-bottom:1px solid var(--teal-d);padding-bottom:1px}
+.lg-form{text-align:left;display:grid;gap:14px;margin-top:4px}
+.lg-form .btn{justify-content:center;height:46px}
+.lg-foot{position:relative;margin-top:24px;color:var(--muted);font-size:12.5px}
+.lg-err{color:var(--bad);font-size:12.5px;min-height:16px;text-align:left}
+.spin{width:18px;height:18px;border:2px solid #cfd6d8;border-top-color:var(--teal);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.app{display:flex;min-height:100vh}
+.sb{width:248px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:30}
+.sb .tribar{position:static;height:4px}
+.sb-head{padding:20px 20px 16px;border-bottom:1px solid var(--line2)}
+.sb-app{margin-top:14px;display:flex;flex-direction:column}
+.sb-app b{font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:800;letter-spacing:.02em}
+.sb-app span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.nav{padding:14px 12px;display:flex;flex-direction:column;gap:2px;flex:1;overflow:auto}
+.nav-lbl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:12px 10px 6px}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--ink2);font-weight:500;position:relative}
+.nav a:hover{background:var(--line2)}
+.nav a.on{background:var(--teal-s);color:var(--teal-d);font-weight:600}
+.nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--teal)}
+.nav .bdg{margin-left:auto;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:20px;padding:1px 7px}
+.sb-foot{padding:14px 20px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--muted)}
+.sb-foot b{display:block;color:var(--ink2);font-weight:600}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.tb{height:68px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:20}
+.tb .tb-menu{display:none}
+.tb h1{font-size:18px;font-weight:700}
+.tb .crumb{font-size:12px;color:var(--muted)}
+.tb-sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:30px;padding:6px 12px;font-size:12.5px;color:var(--ink2)}
+.user{display:flex;align-items:center;gap:10px;padding:5px 8px 5px 5px;border-radius:30px;position:relative}
+.user:hover{background:var(--line2)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.user .un{text-align:left;line-height:1.2}
+.user .un b{font-size:13px;display:block}.user .un small{font-size:11.5px;color:var(--muted)}
+.umenu{position:absolute;right:0;top:48px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);min-width:210px;padding:6px;display:none}
+.umenu.on{display:block}
+.umenu button{width:100%;display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;text-align:left}
+.umenu button:hover{background:var(--line2)}
+.view{padding:26px 28px 40px;max-width:1500px;width:100%}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.card-h{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line2)}
+.card-h h3{font-size:15px;font-weight:700}
+.card-h p{font-size:12.5px;color:var(--muted)}
+.card-b{padding:18px 20px}
+.grid{display:grid;gap:18px}
+.g-kpi{grid-template-columns:repeat(5,minmax(0,1fr))}
+.g-2{grid-template-columns:2fr 1fr}.g-11{grid-template-columns:1fr 1fr}
+.kpi{padding:18px 18px 16px;position:relative;overflow:hidden}
+.kpi .k-l{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kpi .k-l .ico{color:var(--teal)}
+.kpi .k-v{font-size:28px;font-weight:700;margin:6px 0 2px;letter-spacing:-.01em}
+.kpi .k-s{font-size:12px;color:var(--muted)}
+.kpi::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--c,var(--teal))}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:10px;font-weight:600;font-size:13.5px;border:1px solid transparent;white-space:nowrap;transition:.12s}
+.btn.pri{background:var(--teal);color:#fff}.btn.pri:hover{background:var(--teal-d)}
+.btn.sec{background:#fff;border-color:#CCD3D5;color:var(--ink2)}.btn.sec:hover{background:var(--line2)}
+.btn.ok{background:var(--ok);color:#fff}.btn.ok:hover{filter:brightness(.93)}
+.btn.bad{background:#fff;border-color:#E5B4AA;color:var(--bad)}.btn.bad:hover{background:var(--bad-s)}
+.btn.sm{height:32px;padding:0 11px;font-size:12.5px;border-radius:8px}
+.ibtn{width:32px;height:32px;border-radius:8px;display:inline-grid;place-items:center;color:var(--muted)}
+.ibtn:hover{background:var(--line2);color:var(--ink)}
+.ibtn.dng:hover{background:var(--bad-s);color:var(--bad)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.nd::before{display:none}
+.t-ok{background:var(--ok-s);color:var(--ok)}.t-warn{background:var(--warn-s);color:var(--warn)}.t-bad{background:var(--bad-s);color:var(--bad)}
+.t-info{background:var(--info-s);color:var(--info)}.t-info2{background:#EEF3F8;color:#4C6A86}.t-mute{background:var(--mute-s);color:var(--mute)}
+.fase{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 8px;color:#fff;white-space:nowrap}
+.code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:12px;color:var(--teal-d);font-weight:600;white-space:nowrap}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.bar{height:8px;border-radius:8px;background:var(--line2);overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--teal)}
+.prog-row{display:flex;align-items:center;gap:10px}
+.prog-row b{font-size:12.5px;min-width:36px;text-align:right}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px;min-width:220px;flex:0 1 300px}
+.search input{border:0;outline:0;flex:1;background:none;min-width:0}
+.search .ico{color:var(--mute)}
+.sel{height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 32px 0 12px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E7A7F' stroke-width='2.2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;outline:0;max-width:100%}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:34px;padding:0 13px;border-radius:30px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--ink2);display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:#C5CDCF}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .n{font-size:11px;background:var(--line2);color:var(--muted);border-radius:10px;padding:0 6px}
+.chip.on .n{background:rgba(255,255,255,.2);color:#fff}
+.tw{overflow:auto}
+table.t{width:100%;border-collapse:separate;border-spacing:0}
+.t th{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;text-align:left;padding:11px 14px;background:#FAFBFA;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;white-space:nowrap}
+.t td{padding:12px 14px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.t tr.click{cursor:pointer}
+.t tr.click:hover td{background:#FAFCFB}
+.t .c{text-align:center}.t .r{text-align:right}
+.ttl{font-weight:600;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.empty{padding:46px 20px;text-align:center;color:var(--muted)}
+.empty .ico{width:34px;height:34px;color:#B8C1C3;margin-bottom:8px}
+.sec-t{display:flex;align-items:flex-end;gap:14px;margin-bottom:18px}
+.sec-t h2{font-size:21px;font-weight:700}
+.sec-t p{color:var(--muted);font-size:13px;margin-top:2px}
+
+.gantt td,.gantt th{padding:9px 10px}
+.gantt .mth{text-align:center;width:44px;min-width:44px;padding:9px 2px}
+.gantt th.mth.now{color:var(--teal-d);background:var(--teal-s)}
+.gantt td.mth.now{background:#F5FAFB}
+.gantt .yr{font-size:10px;color:var(--mute);display:block;font-weight:600;letter-spacing:0}
+.mc{width:28px;height:22px;border-radius:6px;margin:auto;display:grid;place-items:center;font-size:10px;font-weight:700}
+.mc.prog{border:1.5px solid var(--teal);background:#fff}
+.mc.cur{border:1.5px dashed var(--teal);background:var(--teal-s)}
+.mc.ej{background:var(--teal);color:#fff}
+.mc.ejx{background:var(--lime);color:#3D4A10}
+.mc.venc{background:var(--bad-s);border:1.5px solid var(--bad);color:var(--bad)}
+.mc.pend{background:var(--warn-s);border:1.5px solid var(--warn);color:var(--warn)}
+.mc.pendx{border:1.5px dashed var(--warn)}
+.grp-f td{background:#F3F5F4;font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px}
+.grp-o td{background:#FCFCFB;font-size:12.5px;color:var(--ink2);padding:9px 14px}
+.grp-o b{color:var(--teal-d)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend .mc{width:18px;height:14px;margin:0;border-radius:4px}
+
+.det-h{padding:22px 24px;display:flex;gap:20px;align-items:flex-start}
+.det-h h2{font-size:20px;line-height:1.3;margin:8px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600;font-size:13px;margin-bottom:14px}
+.back:hover{color:var(--ink)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 18px}
+.tabs button{padding:13px 14px;font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;margin-bottom:-1px;display:flex;gap:7px;align-items:center}
+.tabs button.on{color:var(--teal-d);border-color:var(--teal)}
+.tabs .n{font-size:11px;background:var(--line2);border-radius:10px;padding:0 7px}
+.verdict{border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.verdict .vi{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff}
+.verdict h4{font-size:16px}
+.v-ok{background:var(--ok-s);color:var(--ok)}.v-warn{background:var(--warn-s);color:var(--warn)}.v-bad{background:var(--bad-s);color:var(--bad)}
+.v-info{background:var(--info-s);color:var(--info)}.v-info2{background:#EEF3F8;color:#4C6A86}.v-mute{background:var(--mute-s);color:var(--mute)}
+.verdict p{color:var(--ink2);font-size:13px;margin-top:2px}
+.reasons{list-style:none;display:grid;gap:8px;margin-top:4px}
+.reasons li{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.reasons .dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.d-bad{background:var(--bad)}.d-warn{background:var(--warn)}.d-info{background:var(--teal)}.d-ok{background:var(--ok)}
+.metric{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.metric .m-l{font-size:12px;color:var(--muted)}
+.metric .m-v{font-size:24px;font-weight:700;margin:4px 0 8px}
+.tl{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.tl-c{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font-size:11.5px;background:#fff;min-height:74px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.tl-c b{font-size:12px}
+.tl-c.now{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-s)}
+.tl-c small{color:var(--muted);font-size:10.5px}
+.comp{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.comp:last-child{border-bottom:0}
+.ck{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ck.y{background:var(--ok);color:#fff}.ck.n{border:2px solid #CBD2D4;color:transparent}.ck.p{background:var(--warn-s);color:var(--warn);border:1.5px solid var(--warn)}
+.crit{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.crit span{font-size:12px;background:var(--line2);border-radius:6px;padding:3px 8px;color:var(--ink2)}
+.file{display:flex;gap:12px;align-items:center;min-width:0}
+.fi{width:36px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:#fff;flex:none;letter-spacing:.03em;position:relative}
+.fi.pdf{background:#D2473A}.fi.xlsx,.fi.xls,.fi.csv{background:#2E7D4F}.fi.docx,.fi.doc{background:#2F5FA7}.fi.pptx,.fi.ppt{background:#C9672B}.fi.img{background:#7A5BA8}.fi.zip{background:#6B6F72}.fi.otr{background:#7E8B90}
+.file .fn{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist{list-style:none;position:relative;padding-left:22px}
+.hist::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.hist li{position:relative;padding:0 0 18px}
+.hist li::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2.5px solid var(--teal)}
+.hist li b{font-weight:600}
+.hist small{display:block;color:var(--muted);font-size:12px}
+.mgrid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px}
+.mt{border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;cursor:pointer;user-select:none;background:#fff;transition:.12s}
+.mt b{display:block;font-size:13px}.mt small{font-size:10.5px;color:var(--muted)}
+.mt.on{border-color:var(--teal);background:var(--teal);color:#fff}.mt.on small{color:#D6E8EE}
+.mt.lock{position:relative}
+.mt.lock::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--lime)}
+
+.phase{padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center}
+.phase-h{grid-column:1/-1}
+.phase-h{display:flex;align-items:center;justify-content:space-between}
+.phase-n{font-weight:700;display:flex;align-items:center;gap:8px}
+.phase-n i{width:10px;height:10px;border-radius:3px}
+.obj{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;overflow:hidden}
+.obj-a{min-width:0}
+.obj-a a{min-width:0}
+.obj-h{display:flex;gap:12px;align-items:flex-start}
+.obj-h h3{font-size:15.5px;line-height:1.35}
+.obj-t{font-size:13px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.obj-t.full{-webkit-line-clamp:unset}
+.obj-m{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.obj-m div{background:#FAFBFA;border-radius:10px;padding:9px 11px}
+.obj-m small{font-size:11.5px;color:var(--muted);display:block}
+.obj-m b{font-size:17px}
+.obj-a{display:grid;gap:2px}
+.obj-a a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;color:var(--ink2);font-size:13px}
+.obj-a a:hover{background:var(--line2)}
+.obj-a a span.x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vd{width:9px;height:9px;border-radius:50%;flex:none}
+.attn{list-style:none}
+.attn li{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2)}
+.attn li:last-child{border-bottom:0}
+.attn .ai{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.attn .x{flex:1;min-width:0}
+.heat td.hc{text-align:center;padding:6px 3px}
+.hc span{display:grid;place-items:center;height:30px;border-radius:7px;font-size:11.5px;font-weight:700;min-width:38px}
+.stack{display:flex;height:14px;border-radius:10px;overflow:hidden;background:var(--line2)}
+.stack i{display:block;height:100%}
+.lgd{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.lgd span{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.lgd i{width:10px;height:10px;border-radius:3px}
+svg.chart text{font-size:11px;fill:var(--muted);font-family:inherit}
+
+#modal-root .ov{position:fixed;inset:0;background:rgba(22,30,34,.42);display:flex;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:100;overflow:auto;animation:fd .15s}
+.md{background:#fff;border-radius:18px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.2);overflow:hidden;animation:up .18s}
+@keyframes fd{from{opacity:0}}@keyframes up{from{transform:translateY(10px);opacity:.4}}
+.md-h{display:flex;align-items:flex-start;gap:12px;padding:20px 22px 14px;position:relative}
+.md-h h3{font-size:17px}.md-h p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.md-h .ibtn{margin-left:auto}
+.md-b{padding:6px 22px 18px;display:grid;gap:14px;max-height:62vh;overflow:auto}
+.md-f{padding:14px 22px;border-top:1px solid var(--line2);display:flex;gap:10px;justify-content:flex-end;background:#FBFCFB}
+.fld{display:grid;gap:6px}
+.fld label{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.inp{height:40px;border:1px solid #D3D9DB;border-radius:10px;padding:0 12px;outline:0;background:#fff;width:100%}
+textarea.inp{height:auto;min-height:78px;padding:10px 12px;resize:vertical}
+.inp:focus,.sel:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(37,114,144,.12)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed #C9D1D3;border-radius:12px;padding:22px;text-align:center;color:var(--muted);cursor:pointer;transition:.12s}
+.drop:hover,.drop.on{border-color:var(--teal);background:var(--teal-s);color:var(--teal-d)}
+.drop .ico{width:28px;height:28px;margin-bottom:6px}
+.flist{display:grid;gap:8px}
+.flist .file{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.flist .file .x{flex:1;min-width:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13px}
+.chk input{margin-top:2px;accent-color:var(--teal);width:16px;height:16px}
+.chk.on{border-color:#B7D3DC;background:#F6FAFB}
+.info-box{background:#FAFBFA;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:13px}
+.info-box .row{display:flex;gap:10px}.info-box .row span:first-child{min-width:110px;color:var(--muted)}
+#toasts{position:fixed;right:22px;bottom:22px;display:grid;gap:10px;z-index:200}
+.toast{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:up .2s;max-width:380px;font-size:13.5px}
+.toast .ico{color:var(--lime)}.toast.bad .ico{color:#FF9C88}
+
+@media (max-width:1200px){.g-kpi{grid-template-columns:repeat(3,1fr)}.g-2,.g-11{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .sb{position:fixed;left:0;top:0;transform:translateX(-100%);transition:.2s;box-shadow:0 0 40px rgba(0,0,0,.15)}
+  .sb.open{transform:none}
+  .tb .tb-menu{display:inline-grid}
+  .tb .pill{display:none}
+  .view{padding:18px 16px 40px}
+  .g-kpi{grid-template-columns:1fr 1fr}
+  .user .un{display:none}
+  .tl,.mgrid{grid-template-columns:repeat(5,1fr)}
+  .obj-m{grid-template-columns:1fr 1fr}
+  .f2{grid-template-columns:1fr}
+}
+.freq{justify-self:start;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap;background:var(--teal-s);color:var(--teal-d)}
+.freq.Trimestral{background:#EFF4DA;color:#5E6E12}.freq.Semestral{background:#FBEAE6;color:#A9351F}.freq.Anual{background:#ECEEF0;color:#3F4B50}
+.pb{height:22px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;font-weight:700;margin:0 2px;white-space:nowrap;overflow:hidden}
+.pb.prog{border:1.5px solid var(--teal);background:#fff}
+.pb.cur{border:1.5px dashed var(--teal);background:var(--teal-s)}
+.pb.ok{background:var(--ok);color:#fff}.pb.par{background:var(--warn);color:#fff}.pb.bad{background:var(--bad);color:#fff}
+.pb.pend{background:var(--warn-s);border:1.5px solid var(--warn);color:var(--warn)}
+.pb.venc{background:var(--bad-s);border:1.5px solid var(--bad);color:var(--bad)}
+.legend .pb{width:22px;height:14px;margin:0;border-radius:4px}
+.ms{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:0;min-width:300px}
+.ms .pb{height:16px;font-size:9.5px;margin:0 1px;border-radius:4px}
+.ms-h{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));font-size:10px;color:var(--mute);text-align:center;min-width:300px}
+.ms-h span.now{color:var(--teal-d);font-weight:700}
+.tree{display:grid;gap:16px}
+.to{overflow:hidden}
+.to-h{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;cursor:pointer}
+.to-h:hover{background:#FCFDFC}
+.to-h h3{font-size:16px;line-height:1.3}
+.to-h .obj-t{margin-top:4px}
+.to-m{display:flex;gap:18px;align-items:center;flex:none}
+.to-m div{text-align:right}.to-m small{display:block;font-size:11px;color:var(--muted)}.to-m b{font-size:16px}
+.car{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;color:var(--muted);transition:.15s}
+.car.open{transform:rotate(90deg)}
+.ta{border-top:1px solid var(--line2)}
+.ta-h{display:grid;grid-template-columns:28px minmax(0,1fr) 190px 120px 150px auto;gap:12px;align-items:center;padding:12px 20px 12px 26px;cursor:pointer;background:#FAFBFA}
+.ta-h:hover{background:#F5F7F6}
+.ta-h .nm{font-weight:600;min-width:0}
+.ta-h .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.te{display:grid;grid-template-columns:minmax(0,1fr) 110px 320px 120px 120px;gap:14px;align-items:center;padding:11px 20px 11px 68px;border-top:1px dashed var(--line);cursor:pointer;position:relative}
+.te::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:2px;background:var(--line)}
+.te::after{content:"";position:absolute;left:44px;top:50%;width:14px;height:2px;background:var(--line)}
+.te:hover{background:#FAFCFB}
+.te .nm{min-width:0}
+.te .nm b{font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.te-add{padding:10px 20px 14px 68px;border-top:1px dashed var(--line)}
+.seg{justify-self:start;display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--muted);border-right:1px solid var(--line);background:#fff}
+.seg button:last-child{border-right:0}
+.seg button.on.C{background:var(--ok);color:#fff}.seg button.on.P{background:var(--warn);color:#fff}.seg button.on.N{background:var(--bad);color:#fff}
+.seg button.on.f{background:var(--teal);color:#fff}
+.rq{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+.rq .x{flex:1;min-width:0;font-size:13.5px}
+.rq .w{font-size:11.5px;color:var(--muted)}
+.score{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:#FAFBFA;border:1px solid var(--line)}
+.score .big{font-size:28px;font-weight:700;min-width:80px}
+.req-row{display:grid;grid-template-columns:minmax(0,1fr) 60px 200px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.req-row:last-child{border-bottom:0}
+.req-row input.inp{height:36px}
+.rbar{display:flex;height:8px;border-radius:8px;overflow:hidden;background:var(--line2)}
+.rbar i{display:block;height:100%}
+.cnt{display:flex;gap:6px;font-size:11.5px}
+.cnt span{border-radius:6px;padding:1px 7px;font-weight:700}
+.gantt td.pc{padding:9px 0}
+@media (max-width:1200px){.ta-h{grid-template-columns:28px minmax(0,1fr) 120px auto}.ta-h .hm{display:none}.te{grid-template-columns:minmax(0,1fr) 110px 120px}.te .hm{display:none}}
+@media (max-width:900px){.to-m{display:none}.te{padding-left:40px;grid-template-columns:1fr}.te::before,.te::after{display:none}.req-row{grid-template-columns:1fr}}
+.toolbar .sel{max-width:290px}
+.steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;color:var(--mute)}
+.steps span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:12.5px;color:var(--ink2);font-weight:600}
+.steps b{width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:11px}
+.pa{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+.pa-l{position:sticky;top:86px;max-height:calc(100vh - 110px);display:flex;flex-direction:column}
+.pa-list{overflow:auto;padding:8px}
+.pa-o,.pa-a{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+.pa-o{font-weight:700;margin-top:6px;background:#F6F8F7}
+.pa-a{padding-left:22px;color:var(--ink2)}
+.pa-o .x,.pa-a .x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-o:hover,.pa-a:hover{background:var(--line2)}
+.pa-o.on,.pa-a.on{background:var(--teal-s);color:var(--teal-d)}
+.pa-a.add{color:var(--teal);font-weight:600;font-size:12.5px}
+.pa-n{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.pe{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pe-h{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#FAFBFA}
+.pe-h .inp{height:38px}
+.pe-b{padding:10px 14px 14px;display:grid;gap:4px}
+.pa-save{position:sticky;bottom:0;margin-top:16px;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 -6px 20px rgba(20,30,35,.06)}
+@media (max-width:1100px){.pa{grid-template-columns:1fr}.pa-l{position:static;max-height:320px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20.5 11.5-8.2 8.2a5.3 5.3 0 0 1-7.5-7.5l8.6-8.6a3.5 3.5 0 0 1 5 5l-8.6 8.6a1.8 1.8 0 0 1-2.5-2.5l7.9-7.9"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M16 8h4v4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M5.5 7l1 12a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-12M9 7V4.5h6V7"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4.5h4.5"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="logo-tcr" viewBox="0 0 176 46"><path d="M0 0h48.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8.2z" fill="#DA452B"/><path d="M12 16.5h36.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H19.5z" fill="#C2D557"/><path d="M23.5 33h25a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H30.5z" fill="#257290"/><text x="60" y="11" font-family="Arial,Helvetica,sans-serif" font-size="12.4" fill="#3E4549" letter-spacing=".2">CONSORCIO</text><text x="60" y="26.5" font-family="Arial,Helvetica,sans-serif" font-size="12.4" fill="#3E4549" letter-spacing=".2">MANTENIMIENTO</text><text x="60" y="42" font-family="Arial,Helvetica,sans-serif" font-size="12.4" font-weight="700" fill="#2B3236">TCR</text></symbol>
+  <symbol id="ms" viewBox="0 0 21 21"><rect x="0" y="0" width="10" height="10" fill="#F25022"/><rect x="11" y="0" width="10" height="10" fill="#7FBA00"/><rect x="0" y="11" width="10" height="10" fill="#00A4EF"/><rect x="11" y="11" width="10" height="10" fill="#FFB900"/></symbol>
+</svg>
+
+<div class="lg-wrap" id="login">
+  <div class="stripe st1"></div><div class="stripe st2"></div><div class="stripe st3"></div>
+  <div class="lg-card">
+    <div class="tribar"><i></i><i></i><i></i></div>
+    <div class="lg-logo"><svg width="176" height="46"><use href="#logo-tcr"/></svg></div>
+    <div class="lg-sep"></div>
+    <div class="lg-kicker">Plan de trabajo · Mejora continua</div>
+    <div class="lg-title">PLANTRACK</div>
+    <div id="lg-ms">
+      <div class="lg-sub">Ingrese con su cuenta corporativa de Microsoft 365.</div>
+      <button class="btn-ms" id="btn-ms" onclick="loginMs()"><svg width="20" height="20"><use href="#ms"/></svg><span>Iniciar sesión con Microsoft</span></button>
+      <div class="lg-note"><svg class="ico sm"><use href="#i-lock"/></svg><span>Acceso seguro con Microsoft Entra ID. Esta aplicación no ve ni guarda su contraseña.</span></div>
+      <a href="javascript:void(0)" class="lg-link" onclick="lgMode(1)">Ingresar con usuario y contraseña</a>
+    </div>
+    <form id="lg-up" class="lg-form" hidden onsubmit="loginUp(event)">
+      <div class="lg-sub" style="text-align:center;margin-bottom:4px">Ingrese con el usuario asignado por el administrador.</div>
+      <div class="fld"><label for="lg-u">Usuario</label><input class="inp" id="lg-u" autocomplete="username" placeholder="usuario@consorciotcr.com.co"></div>
+      <div class="fld"><label for="lg-p">Contraseña</label><input class="inp" id="lg-p" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+      <div class="lg-err" id="lg-err"></div>
+      <button class="btn pri" type="submit">Ingresar</button>
+      <div style="text-align:center"><a href="javascript:void(0)" class="lg-link" onclick="lgMode(0)">Volver a Microsoft 365</a></div>
+    </form>
+  </div>
+  <div class="lg-foot">© <span id="yr"></span> Consorcio Mantenimiento TCR · Uso interno</div>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="sb" id="sb">
+    <div class="tribar"><i></i><i></i><i></i></div>
+    <div class="sb-head">
+      <svg width="150" height="40"><use href="#logo-tcr"/></svg>
+      <div class="sb-app"><span>Excelencia operacional</span><b>PLANTRACK</b></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="sb-foot"><b>Plan de Trabajo MC 2027</b>352-MC-PL-14 · Versión 1</div>
+  </aside>
+  <div class="main">
+    <header class="tb">
+      <button class="ibtn tb-menu" onclick="document.getElementById('sb').classList.toggle('open')"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <div><div class="crumb" id="crumb"></div><h1 id="title"></h1></div>
+      <div class="tb-sp"></div>
+      <span class="pill"><svg class="ico sm"><use href="#i-cal"/></svg>Ago 2026 – Ago 2027</span>
+      <span class="pill" id="pill-now"><svg class="ico sm"><use href="#i-clock"/></svg></span>
+      <div class="user" onclick="event.stopPropagation();document.getElementById('umenu').classList.toggle('on')" style="cursor:pointer">
+        <span class="av" id="u-av"></span><span class="un"><b id="u-n"></b><small id="u-r"></small></span>
+        <div class="umenu" id="umenu">
+          <button onclick="resetData()"><svg class="ico sm"><use href="#i-reset"/></svg>Restablecer datos del plan</button>
+          <button onclick="logout()"><svg class="ico sm"><use href="#i-out"/></svg>Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+    <section class="view" id="view"></section>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+
+<script>
+const RAW={"objetivos": [{"id": 1, "cod": "OBJ-01", "corto": "Línea base de desempeño y focos de mejora", "texto": "Establecer y actualizar la línea base de desempeño de los procesos mediante el análisis de información histórica y actual, identificando y priorizando los principales focos de mejora para fortalecer la estabilidad y desempeño del contrato."}, {"id": 2, "cod": "OBJ-02", "corto": "Alineación estratégica y propuesta de valor", "texto": "Alinear los objetivos estratégicos del contrato con la propuesta de valor para el cliente, promoviendo el entendimiento y apropiación de la mejora continua en los diferentes niveles de la organización como elemento para fortalecer la sostenibilidad del desempeño."}, {"id": 3, "cod": "OBJ-03", "corto": "Seguimiento y gestión del desempeño", "texto": "Implementar un sistema de seguimiento y gestión del desempeño que permita monitorear el cumplimiento de las metas definidas en el modelo de excelencia del Consorcio TCR, identificar desviaciones y gestionar oportunamente las acciones de mejora requeridas."}, {"id": 4, "cod": "OBJ-04", "corto": "Prácticas Lean, Kaizen y Shingo", "texto": "Implementar y fortalecer prácticas de mejora continua aplicables a la ejecución y gestión del contrato, mediante la incorporación de herramientas Lean, Kaizen y Shingo orientadas a la optimización de los procesos y al fortalecimiento de la cultura de excelencia."}, {"id": 5, "cod": "OBJ-05", "corto": "Cultura de mejora e iniciativas Lean", "texto": "Fortalecer la cultura de mejora continua mediante la implementación de iniciativas Lean en procesos críticos de mantenimiento y atención de emergencias, orientadas a reducir riesgos operacionales y de seguridad y generar mejoras sostenibles en el desempeño estratégico, táctico y operativo del contrato."}, {"id": 6, "cod": "OBJ-06", "corto": "Efectividad e impacto de las mejoras", "texto": "Evaluar la efectividad y el impacto de las acciones e iniciativas de mejora implementadas mediante el seguimiento sistemático del desempeño, la medición de resultados y el análisis de las desviaciones frente a las metas establecidas."}, {"id": 7, "cod": "OBJ-07", "corto": "Sostenibilidad y estandarización", "texto": "Asegurar la sostenibilidad de las mejoras efectivas mediante su estandarización, documentación, replicación y retroalimentación, incorporando los aprendizajes y nuevas oportunidades al siguiente ciclo de mejora continua."}], "actividades": [{"id": 1, "cod": "ACT-01", "obj": 1, "nombre": "Analizar el comportamiento de los procesos de mantenimiento mediante indicadores, datos históricos, fallas y tendencias.", "driver": "", "responsable": "Profesional de mejoramiento continuo"}, {"id": 2, "cod": "ACT-02", "obj": 1, "nombre": "Identificar y priorizar focos de mejora según problemas recurrentes y oportunidades.", "driver": "", "responsable": "Profesional de mejoramiento continuo"}, {"id": 3, "cod": "ACT-03", "obj": 1, "nombre": "Analizar las causas de los problemas priorizados.", "driver": "", "responsable": "Profesional de mejoramiento continuo"}, {"id": 4, "cod": "ACT-04", "obj": 1, "nombre": "Validar los focos de mejora con los responsables de los procesos y revisar puntos críticos asociados a indicadores contractuales.", "driver": "", "responsable": "Profesional de mejoramiento continuo"}, {"id": 5, "cod": "ACT-05", "obj": 2, "nombre": "Alinear los objetivos estratégicos con la propuesta de valor al cliente y el modelo de excelencia.", "driver": "", "responsable": "Profesional de mejoramiento continuo"}, {"id": 6, "cod": "ACT-06", "obj": 2, "nombre": "Definir la estrategia para generación de alertas y análisis de información relevante para el seguimiento al desempeño.", "driver": "", "responsable": "Profesional de mejoramiento continuo"}, {"id": 7, "cod": "ACT-07", "obj": 2, "nombre": "Planificar la implementación de células de trabajo.", "driver": "", "responsable": "Profesional de mejoramiento continuo"}, {"id": 8, "cod": "ACT-08", "obj": 3, "nombre": "Planeación participativa - Construcción colaborativa del plan con líderes de cada área", "driver": "Apropiación interdisciplinar", "responsable": "Profesional de mejoramiento continuo"}, {"id": 9, "cod": "ACT-09", "obj": 3, "nombre": "Socializar el modelo de excelencia, Lean y Shingo a los líderes.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 10, "cod": "ACT-10", "obj": 3, "nombre": "Desarrollar herramientas para fortalecer los diálogos de desempeño.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 11, "cod": "ACT-11", "obj": 3, "nombre": "Capacitar líderes y administrativos en diálogos de desempeño.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 12, "cod": "ACT-12", "obj": 3, "nombre": "Desarrollo de instructivo para el uso correcto de los tableros", "driver": "Facilitar comprensión y autonomía en su uso diario", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 13, "cod": "ACT-13", "obj": 3, "nombre": "Diseñar los tableros visuales de desempeño.", "driver": "Apropiación practica", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 14, "cod": "ACT-14", "obj": 3, "nombre": "Implementar tableros visuales y barómetro.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 15, "cod": "ACT-15", "obj": 3, "nombre": "Implementar prácticas Lean/Kaizen aplicables al contrato.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 16, "cod": "ACT-16", "obj": 4, "nombre": "Ejecutar la campaña “Transformándonos hacia la excelencia”.Y Plan Padrino", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 17, "cod": "ACT-17", "obj": 4, "nombre": "Taller práctico sobre el uso real de tableros (producción, seguridad, calidad, cultura, etc.)", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 18, "cod": "ACT-18", "obj": 4, "nombre": "Implementar el plan de promoción de iniciativas de mejora y células de trabajo.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 19, "cod": "ACT-19", "obj": 4, "nombre": "Conformar células de trabajo y definir roles.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 20, "cod": "ACT-20", "obj": 5, "nombre": "Capacitar al personal en resolución de problemas.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 21, "cod": "ACT-21", "obj": 5, "nombre": "Promover iniciativas de mejora.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 22, "cod": "ACT-22", "obj": 5, "nombre": "Implementar las iniciativas priorizadas.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 23, "cod": "ACT-23", "obj": 5, "nombre": "Implementar estrategia de divulgación y reconocimiento. Implementación de pines, diplomas, afiches", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 24, "cod": "ACT-24", "obj": 6, "nombre": "Realizar seguimiento al desempeño y metas mediante tableros y barómetro.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 25, "cod": "ACT-25", "obj": 6, "nombre": "Generar alertas y planes de acción ante desviaciones.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 26, "cod": "ACT-26", "obj": 6, "nombre": "Realizar seguimiento a los planes de acción.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 27, "cod": "ACT-27", "obj": 6, "nombre": "Evaluar el nivel de madurez del sistema de gestion de calidad.", "driver": "Diagnóstico estratégico de avance hacia excelencia operacional", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 28, "cod": "ACT-28", "obj": 6, "nombre": "Evaluar el nivel de madurez del sistema de gestion de mejora continua.", "driver": "Diagnostico del contrato", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 29, "cod": "ACT-29", "obj": 6, "nombre": "Generar plan de accion derivado de las evaluaciones de madurez e los sistemas", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 30, "cod": "ACT-30", "obj": 6, "nombre": "Realizar seguimiento a iniciativas de mejora en ejecución.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 31, "cod": "ACT-31", "obj": 6, "nombre": "Medir el impacto de las iniciativas.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 32, "cod": "ACT-32", "obj": 6, "nombre": "Evaluar la efectividad de las mejoras sobre indicadores contractuales, riesgos y activos.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 33, "cod": "ACT-33", "obj": 6, "nombre": "Realizar revisión periódica de las iniciativas con CENIT.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 34, "cod": "ACT-34", "obj": 7, "nombre": "Estandarizar las mejoras efectivas.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 35, "cod": "ACT-35", "obj": 7, "nombre": "Formalizar las ideas implementadas y su impacto.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 36, "cod": "ACT-36", "obj": 7, "nombre": "Replicar mejoras efectivas.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 37, "cod": "ACT-37", "obj": 7, "nombre": "Realizar retroalimentación de las iniciativas implementadas.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 38, "cod": "ACT-38", "obj": 7, "nombre": "Reconocer las iniciativas de alto impacto.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 39, "cod": "ACT-39", "obj": 7, "nombre": "Revisar trimestralmente las ideas con el equipo de liderazgo CENIT.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 40, "cod": "ACT-40", "obj": 7, "nombre": "Seleccionar iniciativas para reconocimiento corporativo.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 41, "cod": "ACT-41", "obj": 7, "nombre": "Postular iniciativas a reconocimiento anual.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}, {"id": 42, "cod": "ACT-42", "obj": 7, "nombre": "Incorporar los aprendizajes al siguiente ciclo.", "driver": "", "responsable": "Equipo Mejoramiento Continuo"}], "entregables": [{"id": 1, "cod": "ENT-01.1", "act": 1, "nombre": "Matriz de análisis de desempeño", "periodicidad": "Mensual", "periodos": ["2026-09"], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Incluye indicador", "peso": 1}, {"id": 2, "texto": "Incluye periodo analizado", "peso": 1}, {"id": 3, "texto": "Incluye resultado", "peso": 1}, {"id": 4, "texto": "Incluye tendencia", "peso": 1}, {"id": 5, "texto": "Incluye desviación", "peso": 1}, {"id": 6, "texto": "Incluye principales hallazgos", "peso": 1}, {"id": 7, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 8, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 2, "cod": "ENT-02.1", "act": 2, "nombre": "Matriz de focos de mejora priorizados", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Incluye problema identificado", "peso": 1}, {"id": 2, "texto": "Incluye frecuencia", "peso": 1}, {"id": 3, "texto": "Incluye impacto", "peso": 1}, {"id": 4, "texto": "Incluye criticidad", "peso": 1}, {"id": 5, "texto": "Incluye prioridad", "peso": 1}, {"id": 6, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 7, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 3, "cod": "ENT-03.1", "act": 3, "nombre": "Formato de análisis de causa raíz diligenciado para cada problema priorizado", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Incluye causa identificada", "peso": 1}, {"id": 2, "texto": "Incluye evidencia que la sustenta", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 4, "cod": "ENT-04.1", "act": 4, "nombre": "Matriz de validación de focos críticos", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Incluye observaciones de los responsables", "peso": 1}, {"id": 2, "texto": "Incluye decisiones tomadas", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 5, "cod": "ENT-05.1", "act": 5, "nombre": "Matriz de alineación estratégica", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Incluye objetivo estratégico", "peso": 1}, {"id": 2, "texto": "Incluye foco de mejora", "peso": 1}, {"id": 3, "texto": "Incluye indicador/resultado esperado", "peso": 1}, {"id": 4, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 5, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 6, "cod": "ENT-06.1", "act": 6, "nombre": "Matriz de alertas de desempeño", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Incluye indicador", "peso": 1}, {"id": 2, "texto": "Incluye umbral de alerta", "peso": 1}, {"id": 3, "texto": "Incluye responsable", "peso": 1}, {"id": 4, "texto": "Incluye frecuencia", "peso": 1}, {"id": 5, "texto": "Incluye acción requerida", "peso": 1}, {"id": 6, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 7, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 7, "cod": "ENT-07.1", "act": 7, "nombre": "Plan de implementación de células de trabajo", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Incluye bases/frentes", "peso": 1}, {"id": 2, "texto": "Incluye integrantes", "peso": 1}, {"id": 3, "texto": "Incluye roles", "peso": 1}, {"id": 4, "texto": "Incluye temas", "peso": 1}, {"id": 5, "texto": "Incluye cronograma", "peso": 1}, {"id": 6, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 7, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 8, "cod": "ENT-08.1", "act": 8, "nombre": "Material de socialización", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Material final aprobado para su uso", "peso": 1}, {"id": 2, "texto": "Contenido alineado con la temática socializada", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 9, "cod": "ENT-08.2", "act": 8, "nombre": "Registro de asistencia", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Registra nombre, cargo y firma de los asistentes", "peso": 1}, {"id": 2, "texto": "Indica fecha, tema y facilitador", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 10, "cod": "ENT-08.3", "act": 8, "nombre": "Evaluación/registro de comprensión", "periodicidad": "Mensual", "periodos": [], "responsable": "Profesional de mejoramiento continuo", "requisitos": [{"id": 1, "texto": "Registra el resultado de la evaluación por participante", "peso": 1}, {"id": 2, "texto": "Consolida el nivel de comprensión del grupo", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 11, "cod": "ENT-09.1", "act": 9, "nombre": "Material de socialización", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Material final aprobado para su uso", "peso": 1}, {"id": 2, "texto": "Contenido alineado con la temática socializada", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 12, "cod": "ENT-09.2", "act": 9, "nombre": "Registro de asistencia", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Registra nombre, cargo y firma de los asistentes", "peso": 1}, {"id": 2, "texto": "Indica fecha, tema y facilitador", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 13, "cod": "ENT-09.3", "act": 9, "nombre": "Evaluación/registro de comprensión", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Registra el resultado de la evaluación por participante", "peso": 1}, {"id": 2, "texto": "Consolida el nivel de comprensión del grupo", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 14, "cod": "ENT-10.1", "act": 10, "nombre": "Tableros visuales de desempeño", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el tablero publicado o en uso", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 15, "cod": "ENT-11.1", "act": 11, "nombre": "Registros de asistencia o capacitación", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Registra nombre, cargo y firma de los asistentes", "peso": 1}, {"id": 2, "texto": "Indica fecha, tema y facilitador", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 16, "cod": "ENT-12.1", "act": 12, "nombre": "Instructivo para el uso correcto de los tableros", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el tablero publicado o en uso", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 17, "cod": "ENT-13.1", "act": 13, "nombre": "Tablero visual de desempeño diseñado y parametrizado y sus informes", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el tablero publicado o en uso", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 18, "cod": "ENT-14.1", "act": 14, "nombre": "Tableros/barómetros implementados en las bases o frentes definidos", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye evidencia de uso", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 19, "cod": "ENT-15.1", "act": 15, "nombre": "Fichas de prácticas Lean/Kaizen implementadas", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye problema", "peso": 1}, {"id": 2, "texto": "Incluye solución", "peso": 1}, {"id": 3, "texto": "Incluye resultado esperado", "peso": 1}, {"id": 4, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 5, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 20, "cod": "ENT-16.1", "act": 16, "nombre": "Cronograma mensual de campaña", "periodicidad": "Mensual", "periodos": ["2027-03"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Define temas, fechas y responsables", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 21, "cod": "ENT-16.2", "act": 16, "nombre": "Pieza/material correspondiente a cada temática", "periodicidad": "Mensual", "periodos": ["2027-03"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Material final aprobado para su uso", "peso": 1}, {"id": 2, "texto": "Contenido alineado con la temática socializada", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 22, "cod": "ENT-16.3", "act": 16, "nombre": "Evidencia de divulgación", "periodicidad": "Mensual", "periodos": ["2027-03"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el canal y la fecha de divulgación", "peso": 1}, {"id": 2, "texto": "Identifica el público alcanzado", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 23, "cod": "ENT-17.1", "act": 17, "nombre": "Registro de talleres ejecutados", "periodicidad": "Mensual", "periodos": ["2027-03", "2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Registra fecha, lugar y participantes del taller", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 24, "cod": "ENT-17.2", "act": 17, "nombre": "Herramienta aplicada en campo", "periodicidad": "Mensual", "periodos": ["2027-03", "2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra la herramienta aplicada en campo", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 25, "cod": "ENT-17.3", "act": 17, "nombre": "Evidencia del ejercicio práctico", "periodicidad": "Mensual", "periodos": ["2027-03", "2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Documenta el ejercicio práctico realizado", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 26, "cod": "ENT-18.1", "act": 18, "nombre": "Plan de promoción implementado", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Contenido completo según la descripción del entregable", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 27, "cod": "ENT-18.2", "act": 18, "nombre": "Piezas de divulgación", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el canal y la fecha de divulgación", "peso": 1}, {"id": 2, "texto": "Identifica el público alcanzado", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 28, "cod": "ENT-18.3", "act": 18, "nombre": "Registro de lanzamiento", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Registra fecha y asistentes del lanzamiento", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 29, "cod": "ENT-19.1", "act": 19, "nombre": "Registro formal de conformación de cada célula", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye integrantes", "peso": 1}, {"id": 2, "texto": "Incluye líder", "peso": 1}, {"id": 3, "texto": "Incluye roles", "peso": 1}, {"id": 4, "texto": "Incluye problemática asignada", "peso": 1}, {"id": 5, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 6, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 30, "cod": "ENT-20.1", "act": 20, "nombre": "Registro de capacitación", "periodicidad": "Mensual", "periodos": ["2027-03"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Registra fecha, tema, facilitador y asistentes", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 31, "cod": "ENT-20.2", "act": 20, "nombre": "Ejercicio práctico de resolución de un problema real", "periodicidad": "Mensual", "periodos": ["2027-03"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Documenta el ejercicio práctico realizado", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 32, "cod": "ENT-21.1", "act": 21, "nombre": "Banco consolidado de ideas de mejora recibidas", "periodicidad": "Mensual", "periodos": ["2027-04"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye fecha", "peso": 1}, {"id": 2, "texto": "Incluye autor", "peso": 1}, {"id": 3, "texto": "Incluye base", "peso": 1}, {"id": 4, "texto": "Incluye problema", "peso": 1}, {"id": 5, "texto": "Incluye descripción de la idea", "peso": 1}, {"id": 6, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 7, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 33, "cod": "ENT-22.1", "act": 22, "nombre": "Ficha de iniciativa implementada", "periodicidad": "Mensual", "periodos": ["2027-04"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Describe problema, solución y resultado", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 34, "cod": "ENT-22.2", "act": 22, "nombre": "Evidencia antes/después", "periodicidad": "Mensual", "periodos": ["2027-04"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra la situación antes y después de la mejora", "peso": 1}, {"id": 2, "texto": "Cuantifica el cambio obtenido", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 35, "cod": "ENT-22.3", "act": 22, "nombre": "Registro de cierre de implementación", "periodicidad": "Mensual", "periodos": ["2027-04"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Registra fecha de cierre y aprobación", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 36, "cod": "ENT-23.1", "act": 23, "nombre": "Tablero de reconocimientos actualizado", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el tablero publicado o en uso", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 37, "cod": "ENT-23.2", "act": 23, "nombre": "Registro de iniciativas reconocidas", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Contenido completo según la descripción del entregable", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 38, "cod": "ENT-24.1", "act": 24, "nombre": "Corte periódico de tablero de desempeño", "periodicidad": "Mensual", "periodos": ["2026-08", "2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye resultados", "peso": 1}, {"id": 2, "texto": "Incluye cumplimiento", "peso": 1}, {"id": 3, "texto": "Incluye desviaciones", "peso": 1}, {"id": 4, "texto": "Incluye alertas identificadas", "peso": 1}, {"id": 5, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 6, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 39, "cod": "ENT-25.1", "act": 25, "nombre": "Registro de alertas generadas y planes de acción reportados en el tablero", "periodicidad": "Mensual", "periodos": ["2027-03", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el tablero publicado o en uso", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 40, "cod": "ENT-26.1", "act": 26, "nombre": "Matriz de seguimiento actualizada", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye estado", "peso": 1}, {"id": 2, "texto": "Incluye responsable", "peso": 1}, {"id": 3, "texto": "Incluye fecha", "peso": 1}, {"id": 4, "texto": "Incluye avance", "peso": 1}, {"id": 5, "texto": "Incluye fecha de cierre", "peso": 1}, {"id": 6, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 7, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 41, "cod": "ENT-27.1", "act": 27, "nombre": "Autoevaluacion del sistema de gestion de calidad", "periodicidad": "Semestral", "periodos": ["S1-2027", "S2-2026"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Instrumento de autoevaluación diligenciado", "peso": 1}, {"id": 2, "texto": "Incluye resultados y brechas identificadas", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 42, "cod": "ENT-28.1", "act": 28, "nombre": "Autoevaluacion de mejora continua", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Instrumento de autoevaluación diligenciado", "peso": 1}, {"id": 2, "texto": "Incluye resultados y brechas identificadas", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 43, "cod": "ENT-29.1", "act": 29, "nombre": "Matriz de seguimiento de iniciativas", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye estado: propuesta / aprobada / en ejecución / implementada / cerrada", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 44, "cod": "ENT-30.1", "act": 30, "nombre": "Matriz de seguimiento de iniciativas", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye estado: propuesta / aprobada / en ejecución / implementada / cerrada", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 45, "cod": "ENT-31.1", "act": 31, "nombre": "Ficha de impacto de cada iniciativa", "periodicidad": "Mensual", "periodos": ["2027-04", "2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye línea base", "peso": 1}, {"id": 2, "texto": "Incluye resultado posterior a la implementación", "peso": 1}, {"id": 3, "texto": "Incluye comparación", "peso": 1}, {"id": 4, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 5, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 46, "cod": "ENT-32.1", "act": 32, "nombre": "Matriz de evaluación de efectividad", "periodicidad": "Mensual", "periodos": ["2027-05"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye iniciativa", "peso": 1}, {"id": 2, "texto": "Incluye indicador impactado", "peso": 1}, {"id": 3, "texto": "Incluye meta", "peso": 1}, {"id": 4, "texto": "Incluye resultado", "peso": 1}, {"id": 5, "texto": "Incluye conclusión: efectiva / requiere ajuste / no efectiva", "peso": 1}, {"id": 6, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 7, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 47, "cod": "ENT-33.1", "act": 33, "nombre": "Acta de revisión de iniciativas", "periodicidad": "Mensual", "periodos": ["2027-05", "2027-06", "2027-08"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye decisiones", "peso": 1}, {"id": 2, "texto": "Incluye observaciones", "peso": 1}, {"id": 3, "texto": "Incluye iniciativas seleccionadas", "peso": 1}, {"id": 4, "texto": "Incluye compromisos", "peso": 1}, {"id": 5, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 6, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 48, "cod": "ENT-34.1", "act": 34, "nombre": "Procedimiento, instructivo, formato, checklist o estándar operacional actualizado", "periodicidad": "Mensual", "periodos": ["2027-05"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Explica paso a paso el uso de los tableros", "peso": 1}, {"id": 2, "texto": "Está codificado y aprobado en el sistema de gestión", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 49, "cod": "ENT-35.1", "act": 35, "nombre": "Ficha técnica de iniciativa de mejora", "periodicidad": "Mensual", "periodos": ["2027-06"], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye problema", "peso": 1}, {"id": 2, "texto": "Incluye causa", "peso": 1}, {"id": 3, "texto": "Incluye solución", "peso": 1}, {"id": 4, "texto": "Incluye resultado", "peso": 1}, {"id": 5, "texto": "Incluye beneficio", "peso": 1}, {"id": 6, "texto": "Incluye evidencia", "peso": 1}, {"id": 7, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 8, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 50, "cod": "ENT-36.1", "act": 36, "nombre": "Plan/registro de replicación", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye dónde se replicó", "peso": 1}, {"id": 2, "texto": "Incluye fecha", "peso": 1}, {"id": 3, "texto": "Incluye resultado obtenido", "peso": 1}, {"id": 4, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 5, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 51, "cod": "ENT-37.1", "act": 37, "nombre": "Registro de lecciones aprendidas y retroalimentación", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye oportunidades identificadas", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 52, "cod": "ENT-38.1", "act": 38, "nombre": "Registro de reconocimiento", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Contenido completo según la descripción del entregable", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 53, "cod": "ENT-38.2", "act": 38, "nombre": "Evidencia de divulgación de la iniciativa", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Muestra el canal y la fecha de divulgación", "peso": 1}, {"id": 2, "texto": "Identifica el público alcanzado", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 54, "cod": "ENT-39.1", "act": 39, "nombre": "Informe/acta trimestral de iniciativas", "periodicidad": "Trimestral", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye resultados", "peso": 1}, {"id": 2, "texto": "Incluye iniciativas destacadas", "peso": 1}, {"id": 3, "texto": "Incluye decisiones", "peso": 1}, {"id": 4, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 5, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 55, "cod": "ENT-40.1", "act": 40, "nombre": "Matriz de evaluación y selección de iniciativas", "periodicidad": "Anual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye criterios", "peso": 1}, {"id": 2, "texto": "Incluye resultado de selección", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 56, "cod": "ENT-41.1", "act": 41, "nombre": "Expediente de postulación de la iniciativa seleccionada", "periodicidad": "Anual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye formulario de postulación diligenciado", "peso": 1}, {"id": 2, "texto": "Adjunta soportes de resultados de la iniciativa", "peso": 1}, {"id": 3, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 4, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}, {"id": 57, "cod": "ENT-42.1", "act": 42, "nombre": "Backlog actualizado de oportunidades de mejora", "periodicidad": "Mensual", "periodos": [], "responsable": "Equipo Mejoramiento Continuo", "requisitos": [{"id": 1, "texto": "Incluye nuevas oportunidades identificadas", "peso": 1}, {"id": 2, "texto": "Corresponde al periodo evaluado", "peso": 1}, {"id": 3, "texto": "Tiene fecha y responsable identificados", "peso": 1}]}]};
+const MESES=[['2026-08','Ago','Agosto'],['2026-09','Sep','Septiembre'],['2026-10','Oct','Octubre'],['2026-11','Nov','Noviembre'],['2026-12','Dic','Diciembre'],['2027-01','Ene','Enero'],['2027-02','Feb','Febrero'],['2027-03','Mar','Marzo'],['2027-04','Abr','Abril'],['2027-05','May','Mayo'],['2027-06','Jun','Junio'],['2027-07','Jul','Julio'],['2027-08','Ago','Agosto']].map(([k,c,n],i)=>({k,c,n:n+' '+k.slice(0,4),y:k.slice(2,4),i}));
+const MI=Object.fromEntries(MESES.map(m=>[m.k,m.i]));
+const rango=(a,b)=>{const A=MESES[a],B=MESES[b];if(a===b)return A.c+' '+A.k.slice(0,4);return A.k.slice(0,4)===B.k.slice(0,4)?`${A.c}–${B.c} ${B.k.slice(0,4)}`:`${A.c} ${A.k.slice(0,4)} – ${B.c} ${B.k.slice(0,4)}`};
+const mkP=(k,l,c,ini,fin)=>({k,l,c,ini,fin,r:rango(ini,fin)});
+const PERIODOS={
+  Mensual:MESES.map(m=>mkP(m.k,m.n,m.c+' '+m.y,m.i,m.i)),
+  Trimestral:[mkP('T3-2026','III trimestre 2026','III T 26',0,1),mkP('T4-2026','IV trimestre 2026','IV T 26',2,4),mkP('T1-2027','I trimestre 2027','I T 27',5,7),mkP('T2-2027','II trimestre 2027','II T 27',8,10),mkP('T3-2027','III trimestre 2027','III T 27',11,12)],
+  Semestral:[mkP('S2-2026','II semestre 2026','II S 26',0,4),mkP('S1-2027','I semestre 2027','I S 27',5,10),mkP('S2-2027','II semestre 2027','II S 27',11,12)],
+  Anual:[mkP('A-2026','Año 2026','2026',0,4),mkP('A-2027','Año 2027','2027',5,12)]
+};
+const FREQ=['Mensual','Trimestral','Semestral','Anual'];
+const FUNIT={Mensual:['mes','meses'],Trimestral:['trimestre','trimestres'],Semestral:['semestre','semestres'],Anual:['año','años']};
+const PK={};FREQ.forEach(f=>PERIODOS[f].forEach(p=>PK[p.k]=p));
+const sortP=a=>a.slice().sort((x,y)=>PK[x].ini-PK[y].ini||PK[x].fin-PK[y].fin);
+const VAL={C:1,P:.5,N:0};
+const VER={cumple:{l:'Cumple',c:'ok',col:'#3E8E41',d:'Los periodos evaluados cumplen los requisitos definidos (90 % o más).'},parcial:{l:'Cumple parcialmente',c:'warn',col:'#C98A12',d:'El cumplimiento de requisitos está entre 60 % y 89 %.'},nocumple:{l:'No cumple',c:'bad',col:'#C93C24',d:'El cumplimiento de requisitos es inferior al 60 % o hay periodos vencidos sin evaluar.'},curso:{l:'En curso',c:'info',col:'#257290',d:'El primer periodo programado está en curso.'},inicio:{l:'Por iniciar',c:'info2',col:'#7D9BB6',d:'La programación inicia en periodos posteriores.'},sin:{l:'Sin programar',c:'mute',col:'#B4BCBF',d:'El entregable no tiene periodos asignados.'}};
+const verOf=s=>s>=.9?'cumple':s>=.6?'parcial':'nocumple';
+const stOf=s=>s>=.9?'ok':s>=.6?'par':'bad';
+const now=new Date();
+const curKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+const CUR=MI[curKey]!==undefined?MI[curKey]:(curKey<MESES[0].k?-1:13);
+const STORE='plantrack_pdt_mc_2027_v4';
+let DB,SES=null,FILES={},UI={};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c='')=>`<svg class="ico ${c}"><use href="#i-${n}"/></svg>`;
+const pct=v=>v==null?'—':Math.round(v*100)+'%';
+const fdt=iso=>new Date(iso).toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'});
+const fdh=iso=>{const d=new Date(iso);return fdt(iso)+' · '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})};
+const fsz=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const extOf=n=>{const e=(n.split('.').pop()||'').toLowerCase();return ['png','jpg','jpeg','gif','webp'].includes(e)?'img':(['pdf','xlsx','xls','csv','docx','doc','pptx','ppt','zip'].includes(e)?e:'otr')};
+const fIcon=n=>{const e=extOf(n);const l={img:'IMG',otr:'DOC'}[e]||e.toUpperCase().slice(0,4);return `<span class="fi ${e}">${l}</span>`};
+const getE=id=>DB.ents.find(e=>e.id===+id);
+const getA=id=>DB.acts.find(a=>a.id===+id);
+const getO=id=>DB.objs.find(o=>o.id===+id);
+const entsOfA=id=>DB.ents.filter(e=>e.act===+id);
+const actsOfO=id=>DB.acts.filter(a=>a.obj===+id);
+const entsOfO=id=>{const ids=actsOfO(id).map(a=>a.id);return DB.ents.filter(e=>ids.includes(e.act))};
+const evalOf=(e,k)=>DB.evals.find(x=>x.ent===e&&x.per===k);
+const initials=n=>n.split(/[\s.@_]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
+const plural=(n,f)=>n+' '+FUNIT[f][n===1?0:1];
+const colRatio=v=>v==null?'var(--mute)':v>=.9?'var(--ok)':v>=.6?'var(--warn)':'var(--bad)';
+const freqTag=f=>`<span class="freq ${f}">${ic('clock','sm')}${f}</span>`;
+const verTag=v=>`<span class="tag t-${VER[v].c}">${VER[v].l}</span>`;
+const barH=(v,c)=>`<div class="prog-row"><div class="bar" style="flex:1"><i style="width:${v==null?0:Math.round(v*100)}%;background:${c||'var(--teal)'}"></i></div><b>${pct(v)}</b></div>`;
+
+function seed(){
+  const objs=RAW.objetivos.map(o=>({...o}));
+  const acts=RAW.actividades.map(a=>{const e=RAW.entregables.find(x=>x.act===a.id);return {...a,periodicidad:e?e.periodicidad:'Mensual',periodos:e?sortP(e.periodos):[]}});
+  const ents=RAW.entregables.map(e=>({...e,periodos:sortP(e.periodos),requisitos:e.requisitos.map(r=>({...r}))}));
+  const D={objs,acts,ents,ev:[],evals:[],log:[],seq:0,seqV:0};
+  const E=c=>ents.find(e=>e.cod===c);
+  const at=(per,dia,h)=>{const p=PK[per];const m=MESES[p.fin].k;return new Date(`${m}-${String(dia).padStart(2,'0')}T${String(h).padStart(2,'0')}:20:00`).toISOString()};
+  const addEv=(e,per,nombre,tam,dia,desc)=>{D.seq++;const x={id:'EV-'+String(D.seq).padStart(4,'0'),ent:e.id,per,nombre,tam,desc:desc||'',reqs:[],fecha:at(per,dia,9),por:'Equipo Mejoramiento Continuo'};D.ev.push(x);D.log.push({t:x.fecha,ent:e.id,u:x.por,a:'Cargó evidencia',d:`${nombre} · ${PK[per].l}`});return x};
+  const addEval=(e,per,res,obs,dia)=>{D.seqV++;const r={};e.requisitos.forEach((q,i)=>r[q.id]=res[i]||'C');const x={id:'EVL-'+D.seqV,ent:e.id,per,res:r,obs:obs||'',fecha:at(per,dia,15),por:'Jefe de Calidad'};x.score=scoreOf(e,r);D.evals.push(x);D.log.push({t:x.fecha,ent:e.id,u:x.por,a:'Evaluó el periodo',d:`${PK[per].l} · ${pct(x.score)} de cumplimiento`+(obs?' · '+obs:'')})};
+  const t=E('ENT-24.1');
+  [['2026-08',27,'1.2'],['2026-09',29,'1.3'],['2026-10',30,'1.1'],['2026-11',27,'1.4']].forEach(([m,d,s])=>addEv(t,m,`Corte_tablero_desempeno_${m}.pdf`,Math.round(parseFloat(s)*1048576),d,'Corte mensual con resultados por indicador, desviaciones y alertas.'));
+  addEval(t,'2026-08',[],'',29);
+  addEval(t,'2026-09',[],'',30);
+  addEval(t,'2026-10',[],'',31);
+  addEval(t,'2026-11',[],'',28);
+  addEv(t,'2026-12','Corte_tablero_desempeno_2026-12_parcial.xlsx',486000,11,'Corte parcial con datos a la segunda semana de diciembre.');
+  const s=E('ENT-27.1');
+  addEv(s,'S2-2026','Autoevaluacion_SGC_2026-10.xlsx',812000,4,'Instrumento de autoevaluación diligenciado.');
+  addEv(s,'S2-2026','Informe_resultados_autoevaluacion_SGC.pdf',2240000,7,'Informe consolidado con brechas identificadas.');
+  addEval(s,'S2-2026',[],'',9);
+  const m=E('ENT-01.1');
+  addEv(m,'2026-09','Matriz_analisis_desempeno_2026-09.xlsx',356000,26,'Matriz con indicador, periodo, resultado, tendencia, desviación y hallazgos.');
+  addEval(m,'2026-09',[],'',29);
+  D.log.sort((a,b)=>a.t.localeCompare(b.t));
+  return D;
+}
+function scoreOf(e,res){let s=0,w=0;e.requisitos.forEach(q=>{const v=res[q.id];w+=q.peso;s+=q.peso*(VAL[v]??0)});return w?s/w:0}
+function load(){try{const s=localStorage.getItem(STORE);if(s){DB=JSON.parse(s);return}}catch(e){}DB=seed()}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(DB))}catch(e){}}
+function logAdd(ent,a,d){DB.log.push({t:new Date().toISOString(),ent,u:SES.n,a,d})}
+
+function perState(e,k){
+  const p=PK[k],evs=DB.ev.filter(x=>x.ent===e.id&&x.per===k),ev=evalOf(e.id,k),prog=e.periodos.includes(k);
+  let st='';
+  if(ev)st=stOf(ev.score);else if(evs.length)st='pend';else if(prog)st=p.fin<CUR?'venc':p.ini<=CUR?'cur':'prog';
+  return {p,st,ev,evs,prog,nuevo:ev&&evs.some(x=>x.fecha>ev.fecha)};
+}
+const ST_L={ok:'Cumple',par:'Cumple parcialmente',bad:'No cumple',pend:'Por evaluar',venc:'Vencido sin evidencia',cur:'En curso',prog:'Programado'};
+function an(e){
+  const per=sortP(e.periodos);
+  const evals=DB.evals.filter(x=>x.ent===e.id);
+  const evP=per.filter(k=>evalOf(e.id,k));
+  const venc=per.filter(k=>PK[k].fin<CUR);
+  const cons=[...new Set([...venc,...evP])];
+  const cf=cons.length?cons.reduce((s,k)=>s+(evalOf(e.id,k)?.score||0),0)/cons.length:null;
+  const at=per.length?evP.length/per.length:null;
+  const evs=DB.ev.filter(x=>x.ent===e.id);
+  const porEval=[...new Set(evs.map(x=>x.per))].filter(k=>!evalOf(e.id,k));
+  const vencSin=venc.filter(k=>!evalOf(e.id,k)&&!evs.some(x=>x.per===k));
+  let ver;
+  if(!per.length&&!evals.length)ver='sin';
+  else if(!cons.length)ver=per.some(k=>PK[k].ini<=CUR&&PK[k].fin>=CUR)?'curso':'inicio';
+  else ver=verOf(cf);
+  const reqs=e.requisitos.map(q=>{const c={C:0,P:0,N:0};evals.forEach(v=>{const r=v.res[q.id];if(r)c[r]++});const n=c.C+c.P+c.N;return {q,c,n,tasa:n?(c.C+c.P*.5)/n:null}});
+  const mot=[];
+  vencSin.forEach(k=>mot.push({t:'bad',x:`${PK[k].l}: vencido sin evidencias ni evaluación`}));
+  porEval.forEach(k=>mot.push({t:'warn',x:`${PK[k].l}: tiene evidencias pendientes de evaluar`}));
+  evals.filter(v=>v.score<.9).forEach(v=>{const f=e.requisitos.filter(q=>v.res[q.id]!=='C').map(q=>q.texto);mot.push({t:v.score<.6?'bad':'warn',x:`${PK[v.per].l} (${pct(v.score)}): ${f.join('; ')}`})});
+  const enC=per.find(k=>PK[k].ini<=CUR&&PK[k].fin>=CUR&&!evalOf(e.id,k)&&!evs.some(x=>x.per===k));
+  if(enC)mot.push({t:'info',x:`${PK[enC].l}: periodo en curso, pendiente de evidencia`});
+  evP.filter(k=>!e.periodos.includes(k)).forEach(k=>mot.push({t:'info',x:`${PK[k].l}: evaluado sin estar programado`}));
+  if(!per.length)mot.push({t:'warn',x:'Asigne la periodicidad y los periodos de la actividad en Parametrización'});
+  if(!mot.length&&evals.length)mot.push({t:'ok',x:'Sin observaciones: periodos evaluados y requisitos cumplidos'});
+  return {per,evals,evP,venc,cons,cf,at,evs,porEval,vencSin,ver,reqs,mot};
+}
+function agg(ents){
+  let cs=0,cn=0,tp=0,te=0,pe=0,vs=0;const pm=Array(13).fill(0),em=Array(13).fill(0),sm=Array(13).fill(0),nm=Array(13).fill(0);
+  ents.forEach(e=>{const A=an(e);tp+=A.per.length;te+=A.evP.length;pe+=A.porEval.length;vs+=A.vencSin.length;
+    A.cons.forEach(k=>{cs+=evalOf(e.id,k)?.score||0;cn++});
+    A.per.forEach(k=>{const f=PK[k].fin;pm[f]++;const v=evalOf(e.id,k);if(v)em[f]++;if(f<CUR||v){sm[f]+=v?v.score:0;nm[f]++}})});
+  const pp=tp?pm.slice(0,Math.max(0,Math.min(CUR+1,13))).reduce((s,x)=>s+x,0)/tp:null;
+  return {cf:cn?cs/cn:null,at:tp?te/tp:null,pp,tp,te,pe,vs,pm,em,sm,nm,cn};
+}
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+function lgMode(m){$('#lg-ms').hidden=!!m;$('#lg-up').hidden=!m;if(m)setTimeout(()=>$('#lg-u').focus(),30)}
+function loginMs(){const b=$('#btn-ms');b.classList.add('busy');b.innerHTML='<span class="spin"></span><span>Conectando con Microsoft…</span>';
+  setTimeout(()=>{startSession({n:'Mejoramiento Continuo',u:'mejoramiento.continuo@consorciotcr.com.co',r:'Profesional MC'});b.classList.remove('busy');b.innerHTML='<svg width="20" height="20"><use href="#ms"/></svg><span>Iniciar sesión con Microsoft</span>'},900)}
+function loginUp(e){e.preventDefault();const u=$('#lg-u').value.trim(),p=$('#lg-p').value;
+  if(!u||!p){$('#lg-err').textContent='Ingrese usuario y contraseña.';return}
+  $('#lg-err').textContent='';const nm=u.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  startSession({n:nm,u,r:'Usuario interno'})}
+function startSession(s){SES=s;try{sessionStorage.setItem('plantrack_ses',JSON.stringify(s))}catch(e){}
+  $('#login').hidden=true;$('#app').hidden=false;$('#u-av').textContent=initials(s.n);$('#u-n').textContent=s.n;$('#u-r').textContent=s.r;
+  if(!location.hash||location.hash==='#')location.hash='#/tablero';else route()}
+function logout(){SES=null;try{sessionStorage.removeItem('plantrack_ses')}catch(e){}$('#app').hidden=true;$('#login').hidden=false;lgMode(0);history.replaceState(null,'',location.pathname)}
+function resetData(){confirmBox('Restablecer datos','Se perderán las evidencias, evaluaciones y cambios de estructura registrados en este equipo. El plan vuelve a la información del archivo de origen.','Restablecer',()=>{try{localStorage.removeItem(STORE)}catch(e){}DB=seed();save();route();toast('Datos restablecidos')})}
+document.addEventListener('click',()=>$('#umenu')?.classList.remove('on'));
+
+const NAV=[['tablero','Tablero','home'],['plan','Plan de trabajo','layers'],['cronograma','Cronograma','cal'],['entregables','Entregables','box'],['evidencias','Evidencias','clip'],['cumplimiento','Análisis de cumplimiento','chart'],['-','Configuración'],['parametrizacion','Parametrización','gear']];
+const VIEWS={tablero:()=>vTablero(),plan:()=>vPlan(),cronograma:()=>vCrono(),entregables:()=>vEntregables(),entregable:h=>vDetalle(h[1]),evidencias:()=>vEvidencias(),cumplimiento:()=>vCumplimiento(),parametrizacion:()=>vParam()};
+function renderNav(cur){const n=DB.ents.reduce((s,e)=>s+an(e).porEval.length,0);
+  $('#nav').innerHTML='<div class="nav-lbl">Gestión del plan</div>'+NAV.map(([k,l,i])=>k==='-'?`<div class="nav-lbl">${l}</div>`:`<a href="#/${k}" class="${cur===k?'on':''}">${ic(i)}<span>${l}</span>${k==='evidencias'&&n?`<span class="bdg">${n}</span>`:''}</a>`).join('')}
+function setHead(t,c){$('#title').textContent=t;$('#crumb').textContent=c||'Plan de Trabajo Excelencia Operacional'}
+function route(keep){if(!SES)return;const y=window.scrollY;const h=location.hash.replace(/^#\/?/,'').split('/');const v=VIEWS[h[0]]?h[0]:'tablero';
+  $('#sb').classList.remove('open');$('#pill-now').innerHTML=ic('clock','sm')+'Corte: '+(MESES[CUR]?MESES[CUR].n:now.toLocaleDateString('es-CO',{month:'long',year:'numeric'}));
+  renderNav(v==='entregable'?'entregables':v);VIEWS[v](h);window.scrollTo(0,keep===true?y:0)}
+window.addEventListener('hashchange',()=>route());
+const rerender=()=>route(true);
+
+function vTablero(){
+  setHead('Tablero general');
+  const G=agg(DB.ents);const AN=DB.ents.map(e=>({e,A:an(e)}));
+  const evald=AN.filter(x=>x.A.evals.length).length;
+  const att=[];
+  AN.forEach(({e,A})=>A.vencSin.forEach(k=>att.push({i:'alert',c:'bad',t:`${e.cod} · ${PK[k].l} sin evidencia`,s:e.nombre,h:'#/entregable/'+e.id,b:`<button class="btn sec sm" onclick="event.preventDefault();openUpload(${e.id},'${k}')">Cargar</button>`})));
+  AN.forEach(({e,A})=>A.porEval.forEach(k=>att.push({i:'shield',c:'warn',t:`${e.cod} · ${PK[k].l} por evaluar`,s:e.nombre,h:'#/entregable/'+e.id,b:`<button class="btn sec sm" onclick="event.preventDefault();openEval(${e.id},'${k}')">Evaluar</button>`})));
+  AN.forEach(({e,A})=>A.per.filter(k=>PK[k].ini<=CUR&&PK[k].fin>=CUR&&!A.evs.some(x=>x.per===k)&&!evalOf(e.id,k)).forEach(k=>att.push({i:'clock',c:'info',t:`${e.cod} · ${PK[k].l} en curso`,s:e.nombre,h:'#/entregable/'+e.id,b:`<button class="btn sec sm" onclick="event.preventDefault();openUpload(${e.id},'${k}')">Cargar</button>`})));
+  $('#view').innerHTML=`
+  <div class="grid g-kpi" style="margin-bottom:18px">
+    ${kpi('Cumplimiento a la fecha',pct(G.cf),`Según requisitos, sobre ${G.cn} periodos exigibles`,'shield',colRatio(G.cf))}
+    ${kpi('Avance del plan',pct(G.at),`Programado a la fecha: ${pct(G.pp)}`,'chart','var(--teal)')}
+    ${kpi('Entregables evaluados',`${evald}<span class="muted" style="font-size:17px"> / ${DB.ents.length}</span>`,`${DB.objs.length} objetivos · ${DB.acts.length} actividades`,'box','var(--lime-d)')}
+    ${kpi('Periodos por evaluar',G.pe,G.pe?'Tienen evidencias sin evaluar':'Sin pendientes','clip','var(--warn)')}
+    ${kpi('Vencidos sin evidencia',G.vs,'Periodos exigibles sin soporte','alert','var(--red)')}
+  </div>
+  <div class="grid g-2" style="margin-bottom:18px">
+    <div class="card"><div class="card-h"><div><h3>Curva de avance del plan</h3><p>Periodos evaluados frente a periodos programados, acumulado por mes de vencimiento (${G.tp} periodos)</p></div></div>
+      <div class="card-b">${curvaS(G)}<div class="legend" style="margin-top:8px"><span><i style="width:18px;height:3px;background:#9FB7C0;display:inline-block"></i>Programado</span><span><i style="width:18px;height:3px;background:var(--red);display:inline-block"></i>Evaluado</span></div></div></div>
+    <div class="card"><div class="card-h"><div><h3>Cumplimiento por objetivo</h3><p>Cumplimiento a la fecha y avance de cada objetivo</p></div></div>
+      <div class="card-b" style="display:grid;gap:14px">${DB.objs.map(o=>{const g=agg(entsOfO(o.id));return `<a href="#/plan" onclick="UI.pl.focus=${o.id}" style="color:inherit;display:grid;gap:5px"><div style="display:flex;gap:8px;align-items:baseline"><span class="code">${o.cod}</span><span class="small" style="font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.corto)}</span><span class="small muted">${pct(g.at)} avance</span></div>${barH(g.cf,colRatio(g.cf))}</a>`}).join('')}</div></div>
+  </div>
+  <div class="grid g-11">
+    <div class="card"><div class="card-h"><div><h3>Cumplimiento por mes</h3><p>Promedio de cumplimiento de requisitos de los periodos que vencen en cada mes</p></div></div><div class="card-b">${barrasMes(G)}</div></div>
+    <div class="card"><div class="card-h"><div><h3>Requieren atención</h3><p>Vencidos, evaluaciones pendientes y periodos en curso</p></div></div>
+      <div class="card-b" style="padding-top:6px">${att.length?`<ul class="attn">${att.slice(0,7).map(x=>`<li><span class="ai t-${x.c}">${ic(x.i)}</span><a class="x" href="${x.h}"><div class="ttl" style="-webkit-line-clamp:1">${esc(x.t)}</div><div class="sub">${esc(x.s)}</div></a>${x.b}</li>`).join('')}</ul>${att.length>7?`<div class="small muted" style="padding-top:8px">Y ${att.length-7} más en Entregables</div>`:''}`:`<div class="empty">${ic('check')}<div>Todo al día</div></div>`}</div></div>
+  </div>`;
+}
+function kpi(l,v,s,i,c){return `<div class="card kpi" style="--c:${c}"><div class="k-l">${ic(i,'sm')}${l}</div><div class="k-v">${v}</div><div class="k-s">${s}</div></div>`}
+function curvaS(G){
+  const W=700,H=250,L=40,R=14,T=14,B=30,w=W-L-R,h=H-T-B;const x=i=>L+i*w/12,y=v=>T+(1-v)*h;
+  let cp=0,ce=0;const P=[],E=[];
+  for(let i=0;i<13;i++){cp+=G.pm[i];ce+=G.em[i];P.push([x(i),y(G.tp?cp/G.tp:0)]);if(i<=CUR)E.push([x(i),y(G.tp?ce/G.tp:0),G.tp?ce/G.tp:0])}
+  const grid=[0,.25,.5,.75,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#EEF1EF"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v*100}%</text>`).join('');
+  const xs=MESES.map(m=>`<text x="${x(m.i)}" y="${H-10}" text-anchor="middle" ${m.i===CUR?'style="fill:#1C5A72;font-weight:700"':''}>${m.c}</text>`).join('');
+  const nw=CUR>=0&&CUR<13?`<line x1="${x(CUR)}" x2="${x(CUR)}" y1="${T}" y2="${T+h}" stroke="#257290" stroke-dasharray="3 4"/><rect x="${x(CUR)-17}" y="${T-2}" width="34" height="16" rx="8" fill="#257290"/><text x="${x(CUR)}" y="${T+9.5}" text-anchor="middle" style="fill:#fff;font-size:10px;font-weight:700">Hoy</text>`:'';
+  const el=E.map(p=>p[0]+','+p[1]).join(' ');const last=E[E.length-1];
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%">${grid}${xs}${nw}<polyline points="${P.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#9FB7C0" stroke-width="2.5" stroke-dasharray="6 5"/>${E.length?`<polygon points="${E[0][0]},${y(0)} ${el} ${last[0]},${y(0)}" fill="rgba(218,69,43,.08)"/><polyline points="${el}" fill="none" stroke="#DA452B" stroke-width="2.8"/>`:''}${E.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="#fff" stroke="#DA452B" stroke-width="2"><title>${Math.round(p[2]*100)}%</title></circle>`).join('')}${last?`<text x="${last[0]+8}" y="${last[1]-8}" style="fill:#DA452B;font-weight:700;font-size:12px">${Math.round(last[2]*100)}%</text>`:''}</svg>`;
+}
+function barrasMes(G){
+  const W=620,H=220,L=14,R=14,T=22,B=40,w=W-L-R,h=H-T-B,bw=w/13;
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%">${MESES.map(m=>{const n=G.nm[m.i],p=G.pm[m.i],cx=L+m.i*bw+bw/2;const lab=`<text x="${cx}" y="${H-22}" text-anchor="middle" ${m.i===CUR?'style="fill:#1C5A72;font-weight:700"':''}>${m.c}</text><text x="${cx}" y="${H-8}" text-anchor="middle" style="font-size:10px">${p?G.em[m.i]+'/'+p:'—'}</text>`;
+    if(!p)return lab;const bg=`<rect x="${cx-bw*.3}" y="${T}" width="${bw*.6}" height="${h}" rx="5" fill="#F3F5F4"/>`;
+    if(!n)return bg+lab;const r=G.sm[m.i]/n,bh=Math.max(3,r*h);const col=r>=.9?'#3E8E41':r>=.6?'#C98A12':'#C93C24';
+    return bg+`<rect x="${cx-bw*.3}" y="${T+h-bh}" width="${bw*.6}" height="${bh}" rx="5" fill="${col}"><title>${Math.round(r*100)}% en ${n} periodos</title></rect><text x="${cx}" y="${T+h-bh-6}" text-anchor="middle" style="fill:#3A4448;font-weight:700">${Math.round(r*100)}%</text>`+lab}).join('')}</svg>`;
+}
+
+function mStrip(e){
+  return `<div class="ms">${PERIODOS[e.periodicidad].map(p=>{const s=perState(e,p.k);return `<div style="grid-column:span ${p.fin-p.ini+1}">${s.st?`<div class="pb ${s.st}" title="${p.l} (${p.r}): ${ST_L[s.st]}${s.ev?' · '+pct(s.ev.score):''}"></div>`:''}</div>`}).join('')}</div>`;
+}
+const msHead=()=>`<div class="ms-h">${MESES.map(m=>`<span class="${m.i===CUR?'now':''}">${m.c}</span>`).join('')}</div>`;
+
+UI.pl={q:'',r:'',f:'',open:{},focus:null};
+function vPlan(){
+  setHead('Plan de trabajo');
+  const s=UI.pl;const resp=[...new Set(DB.ents.map(e=>e.responsable).concat(DB.acts.map(a=>a.responsable)))];
+  $('#view').innerHTML=`
+  <div class="sec-t"><div><h2>Estructura del plan</h2><p>Cada objetivo agrupa una o varias actividades y cada actividad agrupa uno o varios entregables</p></div><div class="tb-sp"></div><button class="btn sec" onclick="plAll(true)">Expandir todo</button><button class="btn sec" onclick="plAll(false)">Contraer</button><button class="btn pri" onclick="goParam('o',0)">${ic('gear','sm')}Parametrizar</button></div>
+  <div class="toolbar">
+    <div class="search">${ic('search','sm')}<input placeholder="Buscar objetivo, actividad o entregable" value="${esc(s.q)}" oninput="UI.pl.q=this.value;plBody()"></div>
+    <select class="sel" onchange="UI.pl.f=this.value;plBody()"><option value="">Todas las periodicidades</option>${FREQ.map(f=>`<option ${s.f===f?'selected':''}>${f}</option>`).join('')}</select>
+    <select class="sel" onchange="UI.pl.r=this.value;plBody()"><option value="">Todos los responsables</option>${resp.map(r=>`<option ${s.r===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+    <div class="tb-sp"></div>
+    <div class="legend"><span><i class="pb ok"></i>Cumple</span><span><i class="pb par"></i>Parcial</span><span><i class="pb bad"></i>No cumple</span><span><i class="pb pend"></i>Por evaluar</span><span><i class="pb venc"></i>Vencido</span><span><i class="pb prog"></i>Programado</span></div>
+  </div>
+  <div class="tree" id="pl-t"></div>`;
+  plBody();
+  if(s.focus){const el=document.getElementById('o-'+s.focus);s.focus=null;if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50)}
+}
+function plAll(v){DB.objs.forEach(o=>UI.pl.open['o'+o.id]=v);DB.acts.forEach(a=>UI.pl.open['a'+a.id]=v);plBody()}
+const isOpen=k=>UI.pl.open[k]!==false;
+function plTog(k){UI.pl.open[k]=!isOpen(k);plBody()}
+function plBody(){
+  const s=UI.pl,q=s.q.toLowerCase();const filt=!!(q||s.r||s.f);
+  const okE=e=>(!s.f||e.periodicidad===s.f)&&(!s.r||e.responsable===s.r);
+  const html=DB.objs.map(o=>{
+    const oM=!q||(o.cod+' '+o.corto+' '+o.texto).toLowerCase().includes(q);
+    const acts=actsOfO(o.id).map(a=>{const aM=oM||(a.cod+' '+a.nombre).toLowerCase().includes(q);const es=entsOfA(a.id).filter(e=>okE(e)&&(aM||(e.cod+' '+e.nombre).toLowerCase().includes(q)));return {a,es,show:filt?es.length>0||(aM&&!s.f&&(!s.r||a.responsable===s.r)):true}}).filter(x=>x.show);
+    if(filt&&!acts.length)return '';
+    const g=agg(entsOfO(o.id));const oo=isOpen('o'+o.id);
+    return `<div class="card to" id="o-${o.id}"><div class="to-h" onclick="plTog('o${o.id}')"><span class="car ${oo?'open':''}">${ic('right','sm')}</span>
+      <div style="flex:1;min-width:0"><div style="display:flex;gap:10px;align-items:center"><span class="code">${o.cod}</span><h3>${esc(o.corto)}</h3><button class="ibtn" title="Editar objetivo" onclick="event.stopPropagation();goParam('o',${o.id})">${ic('edit','sm')}</button></div><div class="obj-t small">${esc(o.texto)}</div></div>
+      <div class="to-m"><div><small>Actividades</small><b>${actsOfO(o.id).length}</b></div><div><small>Entregables</small><b>${entsOfO(o.id).length}</b></div><div><small>Cumplimiento</small><b style="color:${colRatio(g.cf)}">${pct(g.cf)}</b></div><div><small>Avance</small><b>${pct(g.at)}</b></div></div></div>
+      ${oo?`<div class="te" style="cursor:default;padding-top:8px;padding-bottom:8px;background:#FAFBFA;border-top:1px solid var(--line2)"><span class="small muted" style="font-weight:600">Actividades y entregables</span><span></span><div class="hm">${msHead()}</div><span></span><span></span></div>`:''}${oo?acts.map(({a,es})=>{const ga=agg(entsOfA(a.id));const ao=isOpen('a'+a.id);return `<div class="ta"><div class="ta-h" onclick="plTog('a${a.id}')"><span class="car ${ao?'open':''}">${ic('right','sm')}</span>
+        <div class="nm"><span class="code">${a.cod}</span> ${esc(a.nombre)}<small>${entsOfA(a.id).length} entregable${entsOfA(a.id).length===1?'':'s'}${a.driver?' · '+esc(a.driver):''}</small></div>
+        <span class="small muted hm">${ic('user','sm')} ${esc(a.responsable)}</span><span class="small hm">Avance ${pct(ga.at)}</span>${barH(ga.cf,colRatio(ga.cf))}
+        <span style="display:flex;gap:4px">${freqTag(a.periodicidad)}<button class="btn sec sm" onclick="event.stopPropagation();goParam('a',${a.id})">${ic('gear','sm')}Parametrizar</button></span></div>
+        ${ao?es.map(e=>{const A=an(e);return `<div class="te" onclick="location.hash='#/entregable/${e.id}'"><div class="nm"><span class="code">${e.cod}</span><b title="${esc(e.nombre)}">${esc(e.nombre)}</b><span class="small muted">${e.requisitos.length} requisitos · ${A.per.length?plural(A.per.length,e.periodicidad):'sin periodos'}</span></div>${freqTag(e.periodicidad)}<div class="hm">${mStrip(e)}</div>${barH(A.cf,colRatio(A.cf))}${verTag(A.ver)}</div>`}).join('')+(es.length?'':`<div class="te-add small muted">Sin entregables. <a href="javascript:void(0)" onclick="goParam('a',${a.id})">Parametrizar entregables</a></div>`):''}</div>`}).join('')+``:''}</div>`}).join('');
+  $('#pl-t').innerHTML=html||`<div class="card"><div class="empty">${ic('search')}<div>No hay resultados con esos filtros</div></div></div>`;
+}
+
+UI.cr={q:'',o:'',f:'',r:'',open:{}};
+function vCrono(){
+  setHead('Cronograma de actividades');
+  const s=UI.cr;const resp=[...new Set(DB.acts.map(a=>a.responsable))];
+  $('#view').innerHTML=`
+  <div class="toolbar">
+    <div class="search">${ic('search','sm')}<input placeholder="Buscar actividad" value="${esc(s.q)}" oninput="UI.cr.q=this.value;crBody()"></div>
+    <select class="sel" onchange="UI.cr.o=this.value;crBody()"><option value="">Todos los objetivos</option>${DB.objs.map(o=>`<option value="${o.id}" ${+s.o===o.id?'selected':''}>${o.cod} · ${esc(o.corto)}</option>`).join('')}</select>
+    <select class="sel" onchange="UI.cr.f=this.value;crBody()"><option value="">Todas las periodicidades</option>${FREQ.map(f=>`<option ${s.f===f?'selected':''}>${f}</option>`).join('')}</select>
+    <select class="sel" onchange="UI.cr.r=this.value;crBody()"><option value="">Todos los responsables</option>${resp.map(r=>`<option ${s.r===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+  </div>
+  <div class="card"><div class="card-h"><div class="legend"><span><i class="pb prog"></i>Programado</span><span><i class="pb cur"></i>En curso</span><span><i class="pb ok"></i>Cumple</span><span><i class="pb par"></i>Cumple parcialmente</span><span><i class="pb bad"></i>No cumple</span><span><i class="pb pend"></i>Por evaluar</span><span><i class="pb venc"></i>Vencido sin evidencia</span></div><div class="tb-sp"></div><span class="small muted">Haga clic en una actividad para ver sus entregables</span></div>
+    <div class="tw" style="max-height:calc(100vh - 250px)"><table class="t gantt" id="cr-t"></table></div></div>`;
+  crBody();
+}
+function actPer(a,k){
+  const es=entsOfA(a.id),p=PK[k],prog=a.periodos.includes(k);
+  const vs=es.map(e=>evalOf(e.id,k)).filter(Boolean);
+  const evN=DB.ev.filter(x=>x.per===k&&es.some(e=>e.id===x.ent)).length;
+  let st='',lb='';
+  if(es.length&&vs.length===es.length){const sc=vs.reduce((s,v)=>s+v.score,0)/vs.length;st=stOf(sc);lb=pct(sc)}
+  else if(evN||vs.length){st='pend';lb=`${vs.length}/${es.length}`}
+  else if(prog){st=p.fin<CUR?'venc':p.ini<=CUR?'cur':'prog';lb=st==='venc'?'!':''}
+  return {st,lb,p,vs,es};
+}
+function crBody(){
+  const s=UI.cr,q=s.q.toLowerCase();let n=0;
+  let h=`<thead><tr><th style="min-width:340px">Actividad</th><th>Periodicidad</th>${MESES.map(m=>`<th class="mth ${m.i===CUR?'now':''}">${m.c}<span class="yr">${m.k.slice(0,4)}</span></th>`).join('')}<th class="c">Cumpl.</th></tr></thead><tbody>`;
+  DB.objs.filter(o=>!s.o||o.id===+s.o).forEach(o=>{
+    const acts=actsOfO(o.id).filter(a=>(!s.f||a.periodicidad===s.f)&&(!s.r||a.responsable===s.r)&&(!q||(a.cod+' '+a.nombre+' '+entsOfA(a.id).map(e=>e.nombre).join(' ')).toLowerCase().includes(q)));
+    if(!acts.length)return;
+    h+=`<tr class="grp-f"><td colspan="16" style="color:var(--teal-d)">${o.cod} · ${esc(o.corto)}</td></tr>`;
+    acts.forEach(a=>{n++;const g=agg(entsOfA(a.id));const op=!!s.open[a.id];const es=entsOfA(a.id);
+      h+=`<tr class="click" onclick="UI.cr.open[${a.id}]=!UI.cr.open[${a.id}];crBody()"><td><div style="display:flex;gap:8px;align-items:flex-start"><span class="car ${op?'open':''}" style="width:20px;height:20px">${ic('right','sm')}</span><span class="code" style="margin-top:2px">${a.cod}</span><div><div class="ttl">${esc(a.nombre)}</div><div class="sub">${es.length} entregable${es.length===1?'':'s'} · ${esc(a.responsable)}</div></div></div></td><td>${freqTag(a.periodicidad)}</td>
+      ${PERIODOS[a.periodicidad].map(p=>{const x=actPer(a,p.k);return `<td class="mth pc" colspan="${p.fin-p.ini+1}">${x.st?`<div class="pb ${x.st}" title="${p.l} (${p.r}): ${ST_L[x.st]} · ${x.vs.length} de ${x.es.length} entregables evaluados">${x.lb}</div>`:''}</td>`}).join('')}
+      <td class="c"><b style="color:${colRatio(g.cf)}">${pct(g.cf)}</b></td></tr>`;
+      if(op)es.forEach(e=>{const A=an(e);h+=`<tr class="click" onclick="location.hash='#/entregable/${e.id}'" style="background:#FCFDFC"><td style="padding-left:58px"><div style="display:flex;gap:8px"><span class="code">${e.cod}</span><span class="small" style="font-weight:600">${esc(e.nombre)}</span></div></td><td class="small muted">Entregable</td>
+        ${PERIODOS[e.periodicidad].map(p=>{const st=perState(e,p.k);const lb=st.ev?pct(st.ev.score):st.st==='pend'?st.evs.length:st.st==='venc'?'!':'';return `<td class="mth pc" colspan="${p.fin-p.ini+1}">${st.st?`<div class="pb ${st.st}" style="height:18px" title="${p.l}: ${ST_L[st.st]}">${lb}</div>`:''}</td>`}).join('')}
+        <td class="c small"><b style="color:${colRatio(A.cf)}">${pct(A.cf)}</b></td></tr>`});
+      if(op&&!es.length)h+=`<tr><td colspan="16" style="padding-left:58px" class="small muted">Sin entregables. <a href="javascript:void(0)" onclick="goParam('a',${a.id})">Parametrizar</a></td></tr>`;
+    })});
+  if(!n)h+=`<tr><td colspan="16"><div class="empty">${ic('search')}<div>No hay actividades con esos filtros</div></div></td></tr>`;
+  $('#cr-t').innerHTML=h+'</tbody>';
+}
+
+UI.pa={k:'a',id:null,d:null};
+function goParam(k,id){UI.pa={k,id,d:null};if(location.hash==='#/parametrizacion')rerender();else location.hash='#/parametrizacion'}
+function paDraft(){
+  const P=UI.pa;if(P.d)return P.d;
+  if(P.k==='o'){const o=P.id?getO(P.id):null;P.d={k:'o',id:o?o.id:0,corto:o?.corto||'',texto:o?.texto||''};return P.d}
+  const a=P.id?getA(P.id):null;
+  P.d={k:'a',id:a?a.id:0,obj:a?a.obj:(P.obj||DB.objs[0].id),nombre:a?.nombre||'',responsable:a?.responsable||'Equipo Mejoramiento Continuo',driver:a?.driver||'',periodicidad:a?.periodicidad||'Mensual',periodos:a?[...a.periodos]:[],
+    ents:a?entsOfA(a.id).map(e=>({id:e.id,cod:e.cod,nombre:e.nombre,responsable:e.responsable,requisitos:e.requisitos.map(q=>({...q})),open:true})):[]};
+  if(!a)P.d.ents.push(newEntDraft(P.d));
+  return P.d;
+}
+function newEntDraft(d){return {id:0,cod:'',nombre:'',responsable:d.responsable,open:true,requisitos:[{id:1,texto:'Contenido completo según la descripción del entregable',peso:1},{id:2,texto:'Corresponde al periodo evaluado',peso:1},{id:3,texto:'Tiene fecha y responsable identificados',peso:1}]}}
+function vParam(){
+  setHead('Parametrización del plan','Configuración');
+  if(UI.pa.id===null){UI.pa={k:'a',id:DB.acts[0]?.id||0,d:null}}
+  const d=paDraft();
+  $('#view').innerHTML=`
+  <div class="sec-t"><div><h2>Parametrización</h2><p>Configure los objetivos, sus actividades, la periodicidad de ejecución, los entregables y los requisitos con los que se evalúa el cumplimiento</p></div></div>
+  <div class="steps"><span>${ic('target','sm')}<b>1</b> Objetivo</span>${ic('right','sm')}<span>${ic('flag','sm')}<b>2</b> Actividad y periodicidad</span>${ic('right','sm')}<span>${ic('box','sm')}<b>3</b> Entregables</span>${ic('right','sm')}<span>${ic('check','sm')}<b>4</b> Requisitos de cumplimiento</span></div>
+  <div class="pa">
+    <div class="card pa-l"><div class="card-h"><h3>Objetivos y actividades</h3><div class="tb-sp"></div><button class="btn sec sm" onclick="goParam('o',0)">${ic('plus','sm')}Objetivo</button></div>
+      <div class="pa-list">${DB.objs.map(o=>`<div class="pa-o ${d.k==='o'&&d.id===o.id?'on':''}" onclick="paSel('o',${o.id})"><span class="code">${o.cod}</span><span class="x">${esc(o.corto)}</span></div>
+        ${actsOfO(o.id).map(a=>`<div class="pa-a ${d.k==='a'&&d.id===a.id?'on':''}" onclick="paSel('a',${a.id})"><span class="code">${a.cod}</span><span class="x">${esc(a.nombre)}</span><span class="small muted">${entsOfA(a.id).length}</span></div>`).join('')}
+        <div class="pa-a add" onclick="paNewAct(${o.id})">${ic('plus','sm')}Agregar actividad</div>`).join('')}</div></div>
+    <div id="pa-r">${d.k==='o'?paObj(d):paAct(d)}</div>
+  </div>`;
+  const on=document.querySelector('.pa-list .on');if(on)on.scrollIntoView({block:'nearest'});
+}
+function paSel(k,id){const d=UI.pa.d;if(d&&JSON.stringify(d)!==UI.pa.snap&&UI.pa.snap){confirmBox('Cambios sin guardar','Hay cambios sin guardar en la parametrización actual. ¿Desea descartarlos?','Descartar',()=>{UI.pa={k,id,d:null};vParam();UI.pa.snap=JSON.stringify(UI.pa.d)});return}UI.pa={k,id,d:null};vParam();UI.pa.snap=JSON.stringify(UI.pa.d)}
+function paNewAct(o){UI.pa={k:'a',id:0,d:null,obj:o};vParam();UI.pa.snap=JSON.stringify(UI.pa.d)}
+function paObj(d){const acts=d.id?actsOfO(d.id):[];
+  return `<div class="card"><div class="card-h"><span class="pa-n">1</span><div><h3>${d.id?getO(d.id).cod+' · Objetivo':'Nuevo objetivo'}</h3><p>Los objetivos agrupan una o varias actividades</p></div></div>
+  <div class="card-b" style="display:grid;gap:14px">
+    <div class="fld"><label>Nombre corto</label><input class="inp" value="${esc(d.corto)}" oninput="UI.pa.d.corto=this.value" placeholder="Ej. Cultura de mejora continua"></div>
+    <div class="fld"><label>Descripción del objetivo</label><textarea class="inp" style="min-height:110px" oninput="UI.pa.d.texto=this.value">${esc(d.texto)}</textarea></div>
+    ${d.id?`<div class="fld"><label>Actividades del objetivo (${acts.length})</label><div class="info-box">${acts.length?acts.map(a=>`<a href="javascript:void(0)" onclick="paSel('a',${a.id})" style="display:flex;gap:8px"><span class="code">${a.cod}</span><span>${esc(a.nombre)}</span></a>`).join(''):'<span class="muted">Sin actividades</span>'}</div></div>`:''}
+    <div style="display:flex;gap:10px;justify-content:flex-end">${d.id&&!acts.length?`<button class="btn bad" style="margin-right:auto" onclick="paDelObj(${d.id})">${ic('trash','sm')}Eliminar objetivo</button>`:''}${d.id?`<button class="btn sec" onclick="paNewAct(${d.id})">${ic('plus','sm')}Agregar actividad</button>`:''}<button class="btn pri" onclick="paSaveObj()">${ic('check','sm')}Guardar objetivo</button></div>
+  </div></div>`}
+function paSaveObj(){const d=UI.pa.d;if(!d.corto.trim()){toast('Indique el nombre del objetivo','bad');return}
+  if(d.id){const o=getO(d.id);o.corto=d.corto.trim();o.texto=d.texto.trim()}else{const n=Math.max(0,...DB.objs.map(o=>o.id))+1;DB.objs.push({id:n,cod:'OBJ-'+String(n).padStart(2,'0'),corto:d.corto.trim(),texto:d.texto.trim()});d.id=n;UI.pa.id=n}
+  save();UI.pa.d=null;vParam();UI.pa.snap=JSON.stringify(UI.pa.d);toast('Objetivo guardado')}
+function paDelObj(id){confirmBox('Eliminar objetivo','El objetivo no tiene actividades y se eliminará del plan.','Eliminar',()=>{DB.objs=DB.objs.filter(o=>o.id!==id);save();UI.pa={k:'a',id:DB.acts[0]?.id||0,d:null};vParam();toast('Objetivo eliminado')})}
+function paAct(d){
+  const L=PERIODOS[d.periodicidad];const resp=[...new Set(DB.acts.map(a=>a.responsable).concat(DB.ents.map(e=>e.responsable)))];const a=d.id?getA(d.id):null;
+  const evK=a?DB.evals.filter(v=>entsOfA(a.id).some(e=>e.id===v.ent)).map(v=>v.per):[];
+  return `<datalist id="dl-pa">${resp.map(r=>`<option value="${esc(r)}">`).join('')}</datalist>
+  <div class="card" style="margin-bottom:16px"><div class="card-h"><span class="pa-n">2</span><div><h3>${a?a.cod+' · Actividad':'Nueva actividad'}</h3><p>Datos de la actividad y su periodicidad de ejecución</p></div></div>
+    <div class="card-b" style="display:grid;gap:14px">
+      <div class="fld"><label>Objetivo</label><select class="sel inp" onchange="UI.pa.d.obj=+this.value">${DB.objs.map(o=>`<option value="${o.id}" ${d.obj===o.id?'selected':''}>${o.cod} · ${esc(o.corto)}</option>`).join('')}</select></div>
+      <div class="fld"><label>Actividad</label><textarea class="inp" style="min-height:64px" oninput="UI.pa.d.nombre=this.value" placeholder="Describa la actividad">${esc(d.nombre)}</textarea></div>
+      <div class="f2"><div class="fld"><label>Responsable</label><input class="inp" list="dl-pa" value="${esc(d.responsable)}" oninput="UI.pa.d.responsable=this.value"></div><div class="fld"><label>Driver de valor agregado <span class="muted">(opcional)</span></label><input class="inp" value="${esc(d.driver)}" oninput="UI.pa.d.driver=this.value"></div></div>
+      <div class="fld"><label>Periodicidad de ejecución</label><div class="seg">${FREQ.map(f=>`<button class="f ${d.periodicidad===f?'on':''}" onclick="paFreq('${f}')">${f}</button>`).join('')}</div></div>
+      <div class="fld"><label>Periodos en los que se ejecuta <a href="javascript:void(0)" class="small" style="margin-left:8px" onclick="UI.pa.d.periodos=PERIODOS[UI.pa.d.periodicidad].map(p=>p.k);paRefresh()">Seleccionar todos</a> <a href="javascript:void(0)" class="small" style="margin-left:8px" onclick="UI.pa.d.periodos=[];paRefresh()">Ninguno</a></label>
+        <div class="mgrid" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map(p=>`<div class="mt ${d.periodos.includes(p.k)?'on':''} ${evK.includes(p.k)?'lock':''}" onclick="paTogP('${p.k}')" title="${p.l}"><b>${d.periodicidad==='Mensual'?MESES[p.ini].c:p.c}</b><small>${d.periodicidad==='Mensual'?MESES[p.ini].k.slice(0,4):p.r}</small></div>`).join('')}</div>
+        <div class="small muted">${d.periodos.length?plural(d.periodos.length,d.periodicidad)+' seleccionados. Todos los entregables de la actividad se exigen en estos periodos.':'Sin periodos seleccionados'}</div></div>
+    </div></div>
+  <div class="card"><div class="card-h"><span class="pa-n">3</span><div><h3>Entregables y requisitos de cumplimiento</h3><p>Cada entregable se evalúa en cada periodo contra sus requisitos. El peso define la importancia de cada requisito en el porcentaje.</p></div><div class="tb-sp"></div><button class="btn sec sm" onclick="UI.pa.d.ents.push(newEntDraft(UI.pa.d));paRefresh()">${ic('plus','sm')}Agregar entregable</button></div>
+    <div class="card-b" style="display:grid;gap:14px">${d.ents.filter(e=>!e.del).length?d.ents.map((e,i)=>e.del?'':paEnt(e,i)).join(''):`<div class="empty" style="padding:24px">${ic('box')}<div>La actividad no tiene entregables</div></div>`}</div></div>
+  <div class="pa-save"><span class="small muted">Los cambios se aplican al guardar</span><div class="tb-sp"></div>${a&&!entsOfA(a.id).length?`<button class="btn bad" onclick="paDelAct(${a.id})">${ic('trash','sm')}Eliminar actividad</button>`:''}<button class="btn sec" onclick="UI.pa.d=null;vParam();UI.pa.snap=JSON.stringify(UI.pa.d)">Descartar cambios</button><button class="btn pri" onclick="paSaveAct()">${ic('check','sm')}Guardar parametrización</button></div>`;
+}
+function paEnt(e,i){const tw=e.requisitos.reduce((s,q)=>s+(+q.peso||0),0);
+  return `<div class="pe"><div class="pe-h"><span class="code">${e.cod||'Nuevo'}</span><input class="inp" value="${esc(e.nombre)}" placeholder="Nombre del entregable (ej. Acta de seguimiento)" oninput="UI.pa.d.ents[${i}].nombre=this.value"><input class="inp" style="max-width:250px" list="dl-pa" value="${esc(e.responsable)}" placeholder="Responsable" oninput="UI.pa.d.ents[${i}].responsable=this.value"><button class="ibtn" title="${e.open?'Ocultar':'Ver'} requisitos" onclick="UI.pa.d.ents[${i}].open=!UI.pa.d.ents[${i}].open;paRefresh()"><span class="car ${e.open?'open':''}" style="width:auto;height:auto">${ic('right','sm')}</span></button><button class="ibtn dng" title="Quitar entregable" onclick="paDelEnt(${i})">${ic('trash','sm')}</button></div>
+  ${e.open?`<div class="pe-b"><div class="req-row" style="padding:0 0 4px;border:0"><span class="small muted" style="font-weight:600">Requisito de cumplimiento (${e.requisitos.length})</span><span class="small muted" style="font-weight:600">Peso</span><span class="small muted" style="font-weight:600">Participación</span></div>
+    ${e.requisitos.map((q,j)=>`<div class="req-row"><input class="inp" value="${esc(q.texto)}" placeholder="Describa el requisito" oninput="UI.pa.d.ents[${i}].requisitos[${j}].texto=this.value"><input class="inp" type="number" min="1" max="10" value="${q.peso}" onchange="UI.pa.d.ents[${i}].requisitos[${j}].peso=Math.max(1,Math.min(10,+this.value||1));paRefresh()"><div style="display:flex;gap:10px;align-items:center"><div class="bar" style="flex:1"><i style="width:${tw?q.peso/tw*100:0}%"></i></div><span class="small" style="min-width:36px">${tw?Math.round(q.peso/tw*100):0}%</span><button class="ibtn dng" title="Quitar requisito" onclick="UI.pa.d.ents[${i}].requisitos.splice(${j},1);paRefresh()">${ic('x','sm')}</button></div></div>`).join('')}
+    <div><button class="btn sec sm" onclick="const r=UI.pa.d.ents[${i}].requisitos;r.push({id:Math.max(0,...r.map(q=>q.id))+1,texto:'',peso:1});paRefresh()">${ic('plus','sm')}Agregar requisito</button></div></div>`:''}</div>`}
+function paRefresh(){const y=window.scrollY;$('#pa-r').innerHTML=paAct(UI.pa.d);window.scrollTo(0,y)}
+function paFreq(f){const d=UI.pa.d;if(d.periodicidad===f)return;d.periodicidad=f;d.periodos=[];paRefresh()}
+function paTogP(k){const d=UI.pa.d;d.periodos=d.periodos.includes(k)?d.periodos.filter(x=>x!==k):[...d.periodos,k];paRefresh()}
+function paDelEnt(i){const e=UI.pa.d.ents[i];if(!e.id){UI.pa.d.ents.splice(i,1);paRefresh();return}
+  const n=DB.ev.filter(x=>x.ent===e.id).length+DB.evals.filter(x=>x.ent===e.id).length;
+  if(n){confirmBox('Quitar entregable',`${e.cod} tiene evidencias o evaluaciones registradas. Al guardar se eliminarán junto con el entregable.`,'Quitar',()=>{e.del=true;paRefresh()});return}
+  e.del=true;paRefresh()}
+function paDelAct(id){confirmBox('Eliminar actividad','La actividad no tiene entregables y se eliminará del plan.','Eliminar',()=>{DB.acts=DB.acts.filter(a=>a.id!==id);save();UI.pa={k:'a',id:DB.acts[0]?.id||0,d:null};vParam();toast('Actividad eliminada')})}
+function paSaveAct(){
+  const d=UI.pa.d;const live=d.ents.filter(e=>!e.del);
+  if(!d.nombre.trim()||!d.responsable.trim()){toast('Complete la actividad y el responsable','bad');return}
+  if(live.some(e=>!e.nombre.trim())){toast('Indique el nombre de todos los entregables','bad');return}
+  if(live.some(e=>!e.requisitos.filter(q=>q.texto.trim()).length)){toast('Cada entregable debe tener al menos un requisito','bad');return}
+  const go=()=>{
+    let a=d.id?getA(d.id):null;
+    if(!a){const k=Math.max(0,...DB.acts.map(x=>x.id))+1;a={id:k,cod:'ACT-'+String(k).padStart(2,'0')};DB.acts.push(a);d.id=k;UI.pa.id=k}
+    const prevF=a.periodicidad;Object.assign(a,{obj:d.obj,nombre:d.nombre.trim(),responsable:d.responsable.trim(),driver:d.driver.trim(),periodicidad:d.periodicidad,periodos:sortP(d.periodos)});
+    d.ents.filter(e=>e.del&&e.id).forEach(e=>{DB.ents=DB.ents.filter(x=>x.id!==e.id);DB.ev=DB.ev.filter(x=>x.ent!==e.id);DB.evals=DB.evals.filter(x=>x.ent!==e.id)});
+    live.forEach(x=>{const reqs=x.requisitos.filter(q=>q.texto.trim()).map(q=>({id:q.id,texto:q.texto.trim(),peso:+q.peso||1}));
+      let e=x.id?getE(x.id):null;
+      if(!e){const k=Math.max(0,...DB.ents.map(y=>y.id))+1;e={id:k,act:a.id,cod:nextCod(a)};DB.ents.push(e);logAdd(k,'Creó el entregable',`${e.cod} · ${x.nombre.trim()}`)}
+      else if(prevF!==a.periodicidad||JSON.stringify(e.requisitos)!==JSON.stringify(reqs))logAdd(e.id,'Actualizó la parametrización',`${a.periodicidad} · ${a.periodos.length} periodos · ${reqs.length} requisitos`);
+      Object.assign(e,{act:a.id,nombre:x.nombre.trim(),responsable:x.responsable.trim()||a.responsable,periodicidad:a.periodicidad,periodos:[...a.periodos],requisitos:reqs});
+      DB.evals.filter(v=>v.ent===e.id).forEach(v=>v.score=scoreOf(e,v.res))});
+    save();UI.pa.d=null;renderNav('parametrizacion');vParam();UI.pa.snap=JSON.stringify(UI.pa.d);toast('Parametrización guardada')};
+  if(d.id&&getA(d.id).periodicidad!==d.periodicidad&&DB.evals.some(v=>entsOfA(d.id).some(e=>e.id===v.ent))){confirmBox('Cambiar periodicidad',`Las evaluaciones registradas como ${getA(d.id).periodicidad.toLowerCase()} se conservan, pero se mostrarán como periodos no programados.`,'Guardar',go);return}
+  go();
+}
+
+UI.en={q:'',o:'',f:'',v:''};
+function vEntregables(){
+  setHead('Entregables');
+  UI.enHelp=true;
+  const s=UI.en;const all=DB.ents.map(e=>({e,A:an(e)}));const cnt=k=>all.filter(x=>x.A.ver===k).length;
+  $('#view').innerHTML=`
+  <div class="toolbar">
+    <div class="search">${ic('search','sm')}<input placeholder="Buscar entregable o actividad" value="${esc(s.q)}" oninput="UI.en.q=this.value;enBody()"></div>
+    <select class="sel" onchange="UI.en.o=this.value;enBody()"><option value="">Todos los objetivos</option>${DB.objs.map(o=>`<option value="${o.id}" ${+s.o===o.id?'selected':''}>${o.cod} · ${esc(o.corto)}</option>`).join('')}</select>
+    <select class="sel" onchange="UI.en.f=this.value;enBody()"><option value="">Todas las periodicidades</option>${FREQ.map(f=>`<option ${s.f===f?'selected':''}>${f}</option>`).join('')}</select>
+    <div class="tb-sp"></div><button class="btn sec" onclick="goParam('a',DB.acts[0].id)">${ic('gear','sm')}Parametrizar</button><button class="btn pri" onclick="openUpload()">${ic('up','sm')}Cargar evidencia</button>
+  </div>
+  <div class="info-box" style="margin-bottom:14px;display:flex;gap:10px;align-items:flex-start">${ic('box','sm')}<span>Un <b>entregable</b> es el producto o documento que demuestra que una actividad se ejecutó, por ejemplo una matriz, un acta o un registro de asistencia. Cada actividad puede tener uno o varios entregables, y cada uno se evalúa en los periodos de la actividad contra sus requisitos de cumplimiento.</span></div>
+  <div class="chips" style="margin-bottom:16px">${['',...Object.keys(VER)].map(k=>`<button class="chip ${s.v===k?'on':''}" onclick="UI.en.v='${k}';vEntregables()">${k?VER[k].l:'Todos'}<span class="n">${k?cnt(k):all.length}</span></button>`).join('')}</div>
+  <div class="card"><div class="tw"><table class="t" id="en-t"></table></div></div>`;
+  enBody();
+}
+function enBody(){
+  const s=UI.en,q=s.q.toLowerCase();
+  const rows=DB.ents.map(e=>({e,a:getA(e.act),A:an(e)})).filter(({e,a,A})=>(!s.o||a.obj===+s.o)&&(!s.f||e.periodicidad===s.f)&&(!s.v||A.ver===s.v)&&(!q||(e.cod+' '+e.nombre+' '+a.nombre+' '+a.cod).toLowerCase().includes(q)));
+  $('#en-t').innerHTML=`<thead><tr><th>Código</th><th style="min-width:300px">Entregable</th><th>Periodicidad</th><th class="c">Periodos evaluados</th><th class="c">Requisitos</th><th class="c">Evidencias</th><th style="min-width:150px">Cumplimiento</th><th>Análisis</th><th></th></tr></thead><tbody>${rows.length?rows.map(({e,a,A})=>`
+    <tr class="click" onclick="location.hash='#/entregable/${e.id}'"><td><span class="code">${e.cod}</span></td>
+    <td><div class="ttl">${esc(e.nombre)}</div><div class="sub">${a.cod} · ${esc(a.nombre)}</div></td>
+    <td>${freqTag(e.periodicidad)}</td>
+    <td class="c">${A.per.length?`<b>${A.evP.length}</b><span class="muted"> / ${A.per.length}</span>`:'<span class="muted">—</span>'}${A.porEval.length?` <span class="tag nd t-warn" style="padding:1px 7px" title="Por evaluar">${A.porEval.length}</span>`:''}</td>
+    <td class="c">${e.requisitos.length}</td><td class="c">${A.evs.length}</td>
+    <td>${barH(A.cf,colRatio(A.cf))}</td><td>${verTag(A.ver)}</td><td>${ic('right','sm')}</td></tr>`).join(''):`<tr><td colspan="9"><div class="empty">${ic('search')}<div>No hay entregables con esos filtros</div></div></td></tr>`}</tbody>`;
+}
+
+UI.dt={};
+function vDetalle(id){
+  const e=getE(id);if(!e){location.hash='#/entregables';return}
+  if(UI.dt.id!==e.id)UI.dt={id:e.id,tab:'ev',prog:null,req:null};
+  const a=getA(e.act),o=getO(a.obj),A=an(e),V=VER[A.ver];
+  setHead(e.cod+' · Entregable','Entregables');
+  const tabs=[['ev','Evaluación de cumplimiento','shield'],['ed','Evidencias','clip',A.evs.length],['hi','Historial','hist']];
+  $('#view').innerHTML=`
+  <a class="back" href="#/entregables">${ic('left','sm')}Volver a entregables</a>
+  <div class="card" style="margin-bottom:18px">
+    <div class="det-h"><div style="flex:1;min-width:0">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="code">${e.cod}</span>${freqTag(e.periodicidad)}${verTag(A.ver)}</div>
+      <h2>${esc(e.nombre)}</h2>
+      <div class="meta"><span>${ic('target','sm')}<a href="#/plan" onclick="UI.pl.focus=${o.id}">${o.cod} · ${esc(o.corto)}</a></span><span>${ic('flag','sm')}${a.cod} · ${esc(a.nombre)}</span></div>
+      <div class="meta" style="margin-top:6px"><span>${ic('user','sm')}${esc(e.responsable)}</span><span>${ic('cal','sm')}${A.per.length?plural(A.per.length,e.periodicidad)+' programados':'Sin periodos programados'} · periodicidad de la actividad</span><span>${ic('check','sm')}${e.requisitos.length} requisitos de cumplimiento</span></div>
+    </div><div style="display:flex;gap:8px"><button class="btn sec" onclick="goParam('a',${a.id})">${ic('gear','sm')}Parametrizar</button><button class="btn pri" onclick="openUpload(${e.id})">${ic('up','sm')}Cargar evidencia</button></div></div>
+    <div class="tabs">${tabs.map(([k,l,i,n])=>`<button class="${UI.dt.tab===k?'on':''}" onclick="UI.dt.tab='${k}';vDetalle(${e.id})">${ic(i,'sm')}${l}${n!=null?`<span class="n">${n}</span>`:''}</button>`).join('')}</div>
+  </div><div id="dt-b"></div>`;
+  const b=$('#dt-b'),t=UI.dt.tab;
+  if(t==='ev')b.innerHTML=dtEval(e,A,V);
+  if(t==='rq')b.innerHTML=dtReq(e);
+  if(t==='ed')b.innerHTML=`<div class="card">${evTable(A.evs,false)}</div>`;
+  if(t==='pr')b.innerHTML=dtProg(e);
+  if(t==='hi'){const L=DB.log.filter(l=>l.ent===e.id).slice().reverse();b.innerHTML=`<div class="card"><div class="card-b">${L.length?`<ul class="hist">${L.map(l=>`<li><b>${esc(l.a)}</b> <span class="muted">· ${esc(l.u)}</span><div class="small">${esc(l.d)}</div><small>${fdh(l.t)}</small></li>`).join('')}</ul>`:`<div class="empty">${ic('hist')}<div>Sin movimientos registrados</div></div>`}</div></div>`}
+}
+function dtEval(e,A,V){
+  const keys=sortP([...new Set([...A.per,...A.evs.map(x=>x.per),...A.evals.map(x=>x.per)])]);
+  return `
+  <div class="grid g-2" style="margin-bottom:18px">
+    <div class="card"><div class="card-b" style="display:grid;gap:16px">
+      <div class="verdict v-${V.c}"><span class="vi">${ic({ok:'shield',warn:'alert',bad:'alert',info:'clock',info2:'clock',mute:'cal'}[V.c],'lg')}</span><div><h4>${V.l}</h4><p>${V.d}</p></div></div>
+      <div><div class="small muted" style="margin-bottom:8px;font-weight:600">Observaciones del análisis</div><ul class="reasons">${A.mot.map(m=>`<li><span class="dot d-${m.t}"></span><span>${esc(m.x)}</span></li>`).join('')}</ul></div>
+    </div></div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;align-content:start">
+      <div class="metric"><div class="m-l">Cumplimiento a la fecha</div><div class="m-v" style="color:${colRatio(A.cf)}">${pct(A.cf)}</div>${barH(A.cf,colRatio(A.cf))}<div class="small muted" style="margin-top:6px">Promedio de ${A.cons.length} periodo${A.cons.length===1?'':'s'} exigible${A.cons.length===1?'':'s'}</div></div>
+      <div class="metric"><div class="m-l">Avance</div><div class="m-v">${pct(A.at)}</div>${barH(A.at)}<div class="small muted" style="margin-top:6px">${A.evP.length} de ${A.per.length} periodos evaluados</div></div>
+      <div class="metric"><div class="m-l">Requisitos</div><div class="m-v">${e.requisitos.length}</div><div class="small muted">Peso total ${e.requisitos.reduce((s,q)=>s+q.peso,0)}</div></div>
+      <div class="metric"><div class="m-l">Evidencias</div><div class="m-v">${A.evs.length}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${A.porEval.length?`<span class="tag nd t-warn">${A.porEval.length} periodo${A.porEval.length>1?'s':''} por evaluar</span>`:'<span class="tag nd t-ok">Sin pendientes</span>'}</div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:18px"><div class="card-h"><div><h3>Evaluación por periodo</h3><p>Periodicidad ${e.periodicidad.toLowerCase()} · cada periodo se evalúa contra los requisitos de cumplimiento</p></div></div>
+    <div class="tw"><table class="t"><thead><tr><th>Periodo</th><th>Rango</th><th>Estado</th><th class="c">Evidencias</th><th style="min-width:160px">Cumplimiento</th><th>Evaluó</th><th class="r">Acciones</th></tr></thead><tbody>${keys.length?keys.map(k=>{const s=perState(e,k);
+      const tg=s.st?`<span class="tag t-${{ok:'ok',par:'warn',bad:'bad',pend:'warn',venc:'bad',cur:'info',prog:'info2'}[s.st]}">${ST_L[s.st]}</span>`:'<span class="tag t-mute">No programado</span>';
+      return `<tr><td style="font-weight:600;white-space:nowrap">${s.p.l}${s.prog?'':' <span class="muted small">(no programado)</span>'}</td><td class="small muted" style="white-space:nowrap">${s.p.r}</td><td>${tg}${s.nuevo?' <span class="tag nd t-warn" style="padding:1px 7px" title="Hay evidencias cargadas después de la evaluación">nuevas</span>':''}</td><td class="c">${s.evs.length}</td><td>${s.ev?barH(s.ev.score,colRatio(s.ev.score)):'<span class="muted small">Sin evaluar</span>'}</td><td class="small">${s.ev?`${fdt(s.ev.fecha)}<div class="muted">${esc(s.ev.por)}</div>`:'—'}</td>
+      <td class="r" style="white-space:nowrap"><button class="btn sec sm" onclick="openUpload(${e.id},'${k}')">${ic('up','sm')}Cargar</button> <button class="btn ${s.ev?'sec':'pri'} sm" onclick="openEval(${e.id},'${k}')" ${s.evs.length?'':'disabled style="opacity:.45;cursor:not-allowed"'}>${ic('shield','sm')}${s.ev?'Ver evaluación':'Evaluar'}</button></td></tr>`}).join(''):`<tr><td colspan="7"><div class="empty">${ic('cal')}<div>La actividad no tiene periodos. Asígnelos en Parametrización.</div></div></td></tr>`}</tbody></table></div></div>
+  <div class="card"><div class="card-h"><div><h3>Cumplimiento por requisito</h3><p>Resultado acumulado de cada requisito en los periodos evaluados</p></div></div>
+    <div class="card-b" style="padding-top:4px">${A.reqs.map(r=>`<div class="req-row"><div><div style="font-weight:600;font-size:13.5px">${esc(r.q.texto)}</div><div class="small muted">Peso ${r.q.peso}</div></div><div class="cnt" style="justify-content:flex-end"><b style="color:${colRatio(r.tasa)}">${pct(r.tasa)}</b></div><div><div class="rbar">${r.n?`<i style="width:${r.c.C/r.n*100}%;background:var(--ok)"></i><i style="width:${r.c.P/r.n*100}%;background:var(--warn)"></i><i style="width:${r.c.N/r.n*100}%;background:var(--bad)"></i>`:''}</div><div class="cnt" style="margin-top:5px"><span class="t-ok">${r.c.C} C</span><span class="t-warn">${r.c.P} P</span><span class="t-bad">${r.c.N} N</span></div></div></div>`).join('')}</div></div>`;
+}
+function dtReq(e){
+  if(!UI.dt.req)UI.dt.req=e.requisitos.map(q=>({...q}));
+  const R=UI.dt.req;const tw=R.reduce((s,q)=>s+(+q.peso||0),0);
+  return `<div class="card"><div class="card-h"><div><h3>Requisitos de cumplimiento</h3><p>Cada periodo se evalúa contra estos requisitos. El peso define su importancia en el porcentaje final.</p></div><div class="tb-sp"></div><button class="btn sec sm" onclick="UI.dt.req.push({id:Math.max(0,...UI.dt.req.map(q=>q.id))+1,texto:'',peso:1});vDetalle(${e.id})">${ic('plus','sm')}Agregar requisito</button></div>
+    <div class="card-b" style="display:grid;gap:8px">
+      <div class="req-row" style="padding:0 0 4px;border:0"><span class="small muted" style="font-weight:600">Requisito</span><span class="small muted" style="font-weight:600">Peso</span><span class="small muted" style="font-weight:600">Participación</span></div>
+      ${R.map((q,i)=>`<div class="req-row"><input class="inp" value="${esc(q.texto)}" placeholder="Describa el requisito" oninput="UI.dt.req[${i}].texto=this.value"><input class="inp" type="number" min="1" max="10" value="${q.peso}" onchange="UI.dt.req[${i}].peso=Math.max(1,Math.min(10,+this.value||1));vDetalle(${e.id})"><div style="display:flex;gap:10px;align-items:center"><div class="bar" style="flex:1"><i style="width:${tw?q.peso/tw*100:0}%"></i></div><span class="small" style="min-width:36px">${tw?Math.round(q.peso/tw*100):0}%</span><button class="ibtn dng" title="Quitar" onclick="UI.dt.req.splice(${i},1);vDetalle(${e.id})">${ic('trash','sm')}</button></div></div>`).join('')}
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px"><button class="btn sec" onclick="UI.dt.req=null;vDetalle(${e.id})">Descartar cambios</button><button class="btn pri" onclick="saveReq(${e.id})">${ic('check','sm')}Guardar requisitos</button></div>
+    </div></div>`;
+}
+function saveReq(id){const e=getE(id);const R=UI.dt.req.filter(q=>q.texto.trim());if(!R.length){toast('Defina al menos un requisito','bad');return}
+  e.requisitos=R.map(q=>({id:q.id,texto:q.texto.trim(),peso:+q.peso||1}));
+  DB.evals.filter(v=>v.ent===e.id).forEach(v=>v.score=scoreOf(e,v.res));
+  logAdd(e.id,'Actualizó los requisitos',`${e.requisitos.length} requisitos de cumplimiento`);save();UI.dt.req=null;vDetalle(id);toast('Requisitos actualizados. Las evaluaciones se recalcularon.')}
+function dtProg(e){
+  if(!UI.dt.prog)UI.dt.prog={f:e.periodicidad,p:[...e.periodos]};
+  const P=UI.dt.prog;const L=PERIODOS[P.f];const evK=DB.evals.filter(v=>v.ent===e.id).map(v=>v.per);
+  return `<div class="card"><div class="card-h"><div><h3>Periodicidad y programación</h3><p>Defina con qué frecuencia se ejecuta el entregable y en qué periodos debe presentarse. El punto verde indica periodos ya evaluados.</p></div></div>
+    <div class="card-b" style="display:grid;gap:18px">
+      <div class="fld"><label>Periodicidad de ejecución</label><div class="seg">${FREQ.map(f=>`<button class="f ${P.f===f?'on':''}" onclick="setFreq(${e.id},'${f}')">${f}</button>`).join('')}</div></div>
+      <div class="fld"><label>Periodos en los que se exige el entregable <a href="javascript:void(0)" class="small" style="font-weight:600;margin-left:8px" onclick="UI.dt.prog.p=PERIODOS[UI.dt.prog.f].map(p=>p.k);vDetalle(${e.id})">Seleccionar todos</a></label>
+        <div class="mgrid" style="grid-template-columns:repeat(${Math.min(L.length,13)},minmax(0,1fr))">${L.map(p=>`<div class="mt ${P.p.includes(p.k)?'on':''} ${evK.includes(p.k)?'lock':''}" onclick="togP('${p.k}',${e.id})"><b>${P.f==='Mensual'?MESES[p.ini].c:p.c}</b><small>${P.f==='Mensual'?MESES[p.ini].k.slice(0,4):p.r}</small></div>`).join('')}</div></div>
+      <div class="info-box"><div class="row"><span>Resumen</span><span>${P.p.length?plural(P.p.length,P.f)+': '+sortP(P.p).map(k=>PK[k].l).join(', '):'Sin periodos seleccionados'}</span></div></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" onclick="UI.dt.prog=null;vDetalle(${e.id})">Descartar cambios</button><button class="btn pri" onclick="saveProg(${e.id})">${ic('check','sm')}Guardar programación</button></div>
+    </div></div>`;
+}
+function setFreq(id,f){const P=UI.dt.prog;if(P.f===f)return;P.f=f;P.p=[];vDetalle(id)}
+function togP(k,id){const P=UI.dt.prog;P.p=P.p.includes(k)?P.p.filter(x=>x!==k):[...P.p,k];vDetalle(id)}
+function saveProg(id){const e=getE(id),P=UI.dt.prog;
+  const go=()=>{const prev=`${e.periodicidad}: ${e.periodos.map(k=>PK[k].c).join(', ')||'sin periodos'}`;e.periodicidad=P.f;e.periodos=sortP(P.p);
+    logAdd(e.id,'Actualizó la programación',`${prev} → ${e.periodicidad}: ${e.periodos.map(k=>PK[k].c).join(', ')||'sin periodos'}`);save();UI.dt.prog=null;UI.dt.tab='ev';vDetalle(id);toast('Programación actualizada')};
+  if(P.f!==e.periodicidad&&(DB.ev.some(x=>x.ent===e.id)||DB.evals.some(x=>x.ent===e.id))){confirmBox('Cambiar periodicidad',`Las evidencias y evaluaciones registradas como ${e.periodicidad.toLowerCase()} se conservan en el historial del entregable, pero se mostrarán como periodos no programados.`,'Cambiar',go);return}
+  go()}
+
+UI.ev={q:'',e:'',o:''};
+function evStatus(x){const v=evalOf(x.ent,x.per);return v&&v.fecha>=x.fecha?'Evaluada':'Por evaluar'}
+function vEvidencias(){
+  setHead('Repositorio de evidencias');
+  const s=UI.ev;const c=k=>DB.ev.filter(x=>!k||evStatus(x)===k).length;
+  $('#view').innerHTML=`
+  <div class="toolbar">
+    <div class="search">${ic('search','sm')}<input placeholder="Buscar archivo o entregable" value="${esc(s.q)}" oninput="UI.ev.q=this.value;evBody()"></div>
+    <div class="chips">${['','Por evaluar','Evaluada'].map(k=>`<button class="chip ${s.e===k?'on':''}" onclick="UI.ev.e='${k}';vEvidencias()">${k?(k==='Evaluada'?'Evaluadas':k):'Todas'}<span class="n">${c(k)}</span></button>`).join('')}</div>
+    <select class="sel" onchange="UI.ev.o=this.value;evBody()"><option value="">Todos los objetivos</option>${DB.objs.map(o=>`<option value="${o.id}" ${+s.o===o.id?'selected':''}>${o.cod} · ${esc(o.corto)}</option>`).join('')}</select>
+    <div class="tb-sp"></div><button class="btn pri" onclick="openUpload()">${ic('up','sm')}Cargar evidencia</button>
+  </div><div class="card" id="ev-c"></div>`;
+  evBody();
+}
+function evBody(){const s=UI.ev,q=s.q.toLowerCase();
+  const list=DB.ev.filter(x=>{const e=getE(x.ent);if(!e)return false;const a=getA(e.act);return (!s.e||evStatus(x)===s.e)&&(!s.o||a.obj===+s.o)&&(!q||(x.nombre+' '+e.cod+' '+e.nombre+' '+x.id).toLowerCase().includes(q))}).slice().sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  $('#ev-c').innerHTML=evTable(list,true)}
+function evTable(list,showE){
+  if(!list.length)return `<div class="empty">${ic('clip')}<div>No hay evidencias registradas</div></div>`;
+  return `<div class="tw"><table class="t"><thead><tr><th>Archivo</th>${showE?'<th style="min-width:240px">Entregable</th>':''}<th>Periodo</th><th>Cargada</th><th>Estado</th><th class="r">Acciones</th></tr></thead><tbody>${list.map(x=>{const e=getE(x.ent);const st=evStatus(x);
+    return `<tr><td><div class="file">${fIcon(x.nombre)}<div style="min-width:0"><div class="fn" style="max-width:260px" title="${esc(x.nombre)}">${esc(x.nombre)}</div><div class="small muted">${x.id} · ${fsz(x.tam)}${x.reqs.length?` · soporta ${x.reqs.length} requisito${x.reqs.length>1?'s':''}`:''}</div></div></div></td>
+    ${showE?`<td><a href="#/entregable/${e.id}"><span class="code">${e.cod}</span></a><div class="sub" style="max-width:300px">${esc(e.nombre)}</div></td>`:''}
+    <td class="small" style="white-space:nowrap">${PK[x.per].l}</td>
+    <td class="small" style="white-space:nowrap"><div>${fdt(x.fecha)}</div><div class="muted" style="max-width:170px;overflow:hidden;text-overflow:ellipsis">${esc(x.por)}</div></td>
+    <td><span class="tag t-${st==='Evaluada'?'ok':'warn'}">${st}</span></td>
+    <td class="r" style="white-space:nowrap"><button class="ibtn" title="Ver" onclick="openEvidence('${x.id}')">${ic('eye','sm')}</button><button class="btn ${st==='Evaluada'?'sec':'pri'} sm" onclick="openEval(${e.id},'${x.per}')">${ic('shield','sm')}${st==='Evaluada'?'Evaluación':'Evaluar'}</button><button class="ibtn dng" title="Eliminar" onclick="delEv('${x.id}')">${ic('trash','sm')}</button></td></tr>`}).join('')}</tbody></table></div>`;
+}
+function openEvidence(id){const x=DB.ev.find(v=>v.id===id),e=getE(x.ent);
+  modal(`<div class="md-h">${fIcon(x.nombre)}<div style="min-width:0"><h3 style="word-break:break-all">${esc(x.nombre)}</h3><p>${x.id} · ${fsz(x.tam)}</p></div><button class="ibtn" onclick="closeModal()">${ic('x')}</button></div>
+  <div class="md-b"><div class="info-box"><div class="row"><span>Entregable</span><span><span class="code">${e.cod}</span> ${esc(e.nombre)}</span></div><div class="row"><span>Periodo</span><span>${PK[x.per].l} · ${PK[x.per].r}</span></div><div class="row"><span>Cargada</span><span>${fdh(x.fecha)} · ${esc(x.por)}</span></div>${x.desc?`<div class="row"><span>Descripción</span><span>${esc(x.desc)}</span></div>`:''}<div class="row"><span>Requisitos</span><span>${x.reqs.length?x.reqs.map(r=>esc(e.requisitos.find(q=>q.id===r)?.texto||'')).join('<br>'):'<span class="muted">No se asociaron requisitos</span>'}</span></div></div>
+  ${FILES[x.id]?`<a class="btn sec sm" style="justify-self:start" href="${FILES[x.id]}" target="_blank">${ic('eye','sm')}Abrir archivo</a>`:''}</div>
+  <div class="md-f"><button class="btn sec" onclick="closeModal()">Cerrar</button><button class="btn pri" onclick="openEval(${e.id},'${x.per}')">${ic('shield','sm')}Ir a la evaluación del periodo</button></div>`,{w:580})}
+function delEv(id){const x=DB.ev.find(v=>v.id===id);confirmBox('Eliminar evidencia',`Se eliminará "${x.nombre}". La evaluación del periodo, si existe, se conserva.`,'Eliminar',()=>{DB.ev=DB.ev.filter(v=>v.id!==id);logAdd(x.ent,'Eliminó evidencia',`${x.nombre} · ${PK[x.per].l}`);save();rerender();toast('Evidencia eliminada')})}
+
+let UP={};
+function entOptions(sel){return DB.objs.map(o=>actsOfO(o.id).map(a=>{const es=entsOfA(a.id);return es.length?`<optgroup label="${o.cod} · ${a.cod} ${esc(a.nombre.length>60?a.nombre.slice(0,60)+'…':a.nombre)}">${es.map(e=>`<option value="${e.id}" ${sel===e.id?'selected':''}>${e.cod} · ${esc(e.nombre.length>70?e.nombre.slice(0,70)+'…':e.nombre)}</option>`).join('')}</optgroup>`:''}).join('')).join('')}
+function openUpload(entId,per){
+  const e=entId?getE(entId):null;UP={ent:e?e.id:'',files:[],per};
+  modal(`<div class="md-h"><span class="ai t-info" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center">${ic('up')}</span><div><h3>Cargar evidencia</h3><p>Puede adjuntar uno o varios archivos para el mismo periodo</p></div><button class="ibtn" onclick="closeModal()">${ic('x')}</button></div>
+  <div class="md-b">
+    <div class="fld"><label>Entregable</label>${e?`<div class="info-box"><div><span class="code">${e.cod}</span> ${esc(e.nombre)} ${freqTag(e.periodicidad)}</div></div>`:`<select class="sel inp" onchange="UP.ent=+this.value;UP.per=undefined;upOpts()"><option value="">Seleccione un entregable</option>${entOptions()}</select>`}</div>
+    <div class="fld"><label>Periodo reportado</label><select class="sel inp" id="up-m"></select></div>
+    <div class="fld"><label>Requisitos que soporta <span class="muted">(opcional)</span></label><div id="up-r" style="display:grid;gap:6px"></div></div>
+    <div class="fld"><label>Archivos</label><div class="drop" id="up-d" onclick="$('#up-f').click()">${ic('up')}<div><b>Arrastre los archivos aquí</b> o haga clic para seleccionarlos</div><div class="small">PDF, Excel, Word, PowerPoint o imágenes</div></div><input type="file" id="up-f" multiple hidden onchange="upAdd(this.files);this.value=''"><div class="flist" id="up-l"></div></div>
+    <div class="fld"><label>Descripción</label><textarea class="inp" id="up-x" placeholder="Qué contiene la evidencia"></textarea></div>
+  </div>
+  <div class="md-f"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn pri" onclick="upSave()">${ic('check','sm')}Registrar evidencia</button></div>`,{w:640});
+  const d=$('#up-d');['dragenter','dragover'].forEach(t=>d.addEventListener(t,ev=>{ev.preventDefault();d.classList.add('on')}));['dragleave','drop'].forEach(t=>d.addEventListener(t,ev=>{ev.preventDefault();d.classList.remove('on')}));d.addEventListener('drop',ev=>upAdd(ev.dataTransfer.files));
+  upOpts();
+}
+function upOpts(){
+  const e=UP.ent?getE(UP.ent):null;const ms=$('#up-m'),rs=$('#up-r');
+  if(!e){ms.innerHTML='<option>—</option>';ms.disabled=true;rs.innerHTML='<span class="small muted">Seleccione primero el entregable</span>';return}
+  ms.disabled=false;const L=PERIODOS[e.periodicidad];
+  const def=UP.per||e.periodos.find(k=>PK[k].ini<=CUR&&!evalOf(e.id,k))||(L.find(p=>p.ini<=CUR&&p.fin>=CUR)||L[0]).k;
+  const pr=L.filter(p=>e.periodos.includes(p.k)),ot=L.filter(p=>!e.periodos.includes(p.k));
+  const op=p=>`<option value="${p.k}" ${p.k===def?'selected':''}>${p.l} (${p.r})${evalOf(e.id,p.k)?' · evaluado':''}</option>`;
+  ms.innerHTML=(pr.length?`<optgroup label="Programados">${pr.map(op).join('')}</optgroup>`:'')+(ot.length?`<optgroup label="${pr.length?'Otros periodos':'Periodos del plan'}">${ot.map(op).join('')}</optgroup>`:'');
+  rs.innerHTML=e.requisitos.map(q=>`<label class="chk"><input type="checkbox" value="${q.id}" onchange="this.parentNode.classList.toggle('on',this.checked)"><span>${esc(q.texto)}</span></label>`).join('');
+}
+function upAdd(fl){[...fl].forEach(f=>UP.files.push(f));upList()}
+function upList(){$('#up-l').innerHTML=UP.files.map((f,i)=>`<div class="file">${fIcon(f.name)}<div class="x"><div class="fn">${esc(f.name)}</div><div class="small muted">${fsz(f.size)}</div></div><button class="ibtn dng" onclick="UP.files.splice(${i},1);upList()">${ic('x','sm')}</button></div>`).join('')}
+function upSave(){
+  if(!UP.ent){toast('Seleccione el entregable','bad');return}
+  if(!UP.files.length){toast('Adjunte al menos un archivo','bad');return}
+  const e=getE(UP.ent),per=$('#up-m').value,desc=$('#up-x').value.trim(),reqs=[...document.querySelectorAll('#up-r input:checked')].map(x=>+x.value);
+  UP.files.forEach(f=>{DB.seq++;const id='EV-'+String(DB.seq).padStart(4,'0');
+    DB.ev.push({id,ent:e.id,per,nombre:f.name,tam:f.size,desc,reqs,fecha:new Date().toISOString(),por:SES.n});
+    try{FILES[id]=URL.createObjectURL(f)}catch(x){}
+    logAdd(e.id,'Cargó evidencia',`${f.name} · ${PK[per].l}`)});
+  save();const n=UP.files.length;closeModal();rerender();toast(`${n} evidencia${n>1?'s':''} registrada${n>1?'s':''} en ${PK[per].l}`)}
+
+let EV={};
+function openEval(entId,per){
+  const e=getE(entId),p=PK[per],cur=evalOf(e.id,per),evs=DB.ev.filter(x=>x.ent===e.id&&x.per===per);
+  EV={ent:e.id,per,res:cur?{...cur.res}:{}};
+  modal(`<div class="md-h"><span class="ai t-info" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center">${ic('shield')}</span><div style="min-width:0"><h3>Evaluación de cumplimiento</h3><p><span class="code">${e.cod}</span> ${esc(e.nombre)} · ${p.l} (${p.r})</p></div><button class="ibtn" onclick="closeModal()">${ic('x')}</button></div>
+  <div class="md-b">
+    <div class="fld"><label>Evidencias del periodo (${evs.length})</label>${evs.length?`<div class="flist">${evs.map(x=>`<div class="file">${fIcon(x.nombre)}<div class="x" style="flex:1;min-width:0"><div class="fn">${esc(x.nombre)}</div><div class="small muted">${fdt(x.fecha)} · ${esc(x.por)}${x.reqs.length?' · soporta: '+x.reqs.map(r=>'R'+r).join(', '):''}</div></div>${FILES[x.id]?`<a class="ibtn" href="${FILES[x.id]}" target="_blank" title="Abrir">${ic('eye','sm')}</a>`:''}</div>`).join('')}</div>`:`<div class="info-box"><span class="muted">No hay evidencias cargadas para este periodo. Cargue al menos una antes de evaluar.</span></div>`}</div>
+    ${evs.length?`<div class="fld"><label>Requisitos de cumplimiento</label><div style="display:grid;gap:8px">${e.requisitos.map(q=>`<div class="rq"><span class="code">R${q.id}</span><div class="x">${esc(q.texto)}<div class="w">Peso ${q.peso}${evs.some(x=>x.reqs.includes(q.id))?' · con evidencia asociada':''}</div></div><div class="seg" data-q="${q.id}">${[['C','Cumple'],['P','Parcial'],['N','No cumple']].map(([k,l])=>`<button class="${k} ${EV.res[q.id]===k?'on':''}" onclick="evSet(${q.id},'${k}')">${l}</button>`).join('')}</div></div>`).join('')}</div>
+      <div style="display:flex;gap:8px;margin-top:4px"><button class="btn sec sm" onclick="e_all('C')">Marcar todo como cumple</button></div></div>
+    <div class="score" id="ev-s"></div>
+    <div class="fld"><label>Observación <span class="muted">(obligatoria si algún requisito no se cumple)</span></label><textarea class="inp" id="ev-o" placeholder="Hallazgos de la revisión y acciones requeridas">${esc(cur?.obs||'')}</textarea></div>
+    ${cur?`<div class="small muted">Última evaluación: ${fdh(cur.fecha)} · ${esc(cur.por)}</div>`:''}`:''}
+  </div>
+  <div class="md-f"><button class="btn sec" onclick="closeModal()">Cancelar</button>${evs.length?`<button class="btn pri" onclick="evSave()">${ic('check','sm')}Guardar evaluación</button>`:`<button class="btn pri" onclick="closeModal();openUpload(${e.id},'${per}')">${ic('up','sm')}Cargar evidencia</button>`}</div>`,{w:720});
+  evScore();
+}
+function evSet(q,k){EV.res[q]=k;document.querySelectorAll(`.seg[data-q="${q}"] button`).forEach(b=>b.classList.toggle('on',b.classList.contains(k)));evScore()}
+function e_all(k){getE(EV.ent).requisitos.forEach(q=>evSet(q.id,k))}
+function evScore(){const el=$('#ev-s');if(!el)return;const e=getE(EV.ent);const done=e.requisitos.filter(q=>EV.res[q.id]).length;const s=scoreOf(e,EV.res);
+  el.innerHTML=`<div class="big" style="color:${done?colRatio(s):'var(--mute)'}">${done?pct(s):'—'}</div><div style="flex:1"><div style="font-weight:600">${done===e.requisitos.length?VER[verOf(s)].l:'Evaluación incompleta'}</div><div class="small muted">${done} de ${e.requisitos.length} requisitos calificados · Cumple = 100 %, Parcial = 50 %, No cumple = 0 %, ponderado por peso</div>${barH(done?s:null,colRatio(s))}</div>`}
+function evSave(){const e=getE(EV.ent);const miss=e.requisitos.filter(q=>!EV.res[q.id]);
+  if(miss.length){toast(`Califique los ${miss.length} requisito${miss.length>1?'s':''} pendiente${miss.length>1?'s':''}`,'bad');return}
+  const obs=$('#ev-o').value.trim();if(Object.values(EV.res).some(v=>v!=='C')&&!obs){toast('Escriba la observación de los requisitos no cumplidos','bad');$('#ev-o').focus();return}
+  const res={};e.requisitos.forEach(q=>res[q.id]=EV.res[q.id]);const score=scoreOf(e,res);
+  let v=evalOf(e.id,EV.per);const prev=v?pct(v.score):null;
+  if(!v){DB.seqV++;v={id:'EVL-'+DB.seqV,ent:e.id,per:EV.per};DB.evals.push(v)}
+  Object.assign(v,{res,score,obs,fecha:new Date().toISOString(),por:SES.n});
+  logAdd(e.id,prev?'Reevaluó el periodo':'Evaluó el periodo',`${PK[EV.per].l} · ${prev?prev+' → ':''}${pct(score)} de cumplimiento`+(obs?' · '+obs:''));
+  save();closeModal();rerender();toast(`${PK[EV.per].l}: ${pct(score)} · ${VER[verOf(score)].l}`,score>=.6?'ok':'bad')}
+
+function formObj(id){const o=id?getO(id):null;
+  modal(`<div class="md-h"><div><h3>${o?'Editar objetivo':'Nuevo objetivo'}</h3><p>Los objetivos agrupan las actividades del plan</p></div><button class="ibtn" onclick="closeModal()">${ic('x')}</button></div>
+  <div class="md-b"><div class="fld"><label>Nombre corto</label><input class="inp" id="fo-c" value="${esc(o?.corto||'')}" placeholder="Ej. Cultura de mejora continua"></div><div class="fld"><label>Descripción del objetivo</label><textarea class="inp" id="fo-t" style="min-height:110px">${esc(o?.texto||'')}</textarea></div></div>
+  <div class="md-f"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn pri" onclick="saveObj(${id||0})">${ic('check','sm')}Guardar</button></div>`,{w:560})}
+function saveObj(id){const c=$('#fo-c').value.trim(),t=$('#fo-t').value.trim();if(!c){toast('Indique el nombre del objetivo','bad');return}
+  if(id){const o=getO(id);o.corto=c;o.texto=t}else{const n=Math.max(0,...DB.objs.map(o=>o.id))+1;DB.objs.push({id:n,cod:'OBJ-'+String(n).padStart(2,'0'),corto:c,texto:t});UI.pl.focus=n}
+  save();closeModal();if(location.hash!=='#/plan')location.hash='#/plan';else rerender();toast(id?'Objetivo actualizado':'Objetivo creado')}
+function formAct(id,obj){const a=id?getA(id):null;const resp=[...new Set(DB.acts.map(x=>x.responsable))];
+  modal(`<div class="md-h"><div><h3>${a?'Editar actividad':'Nueva actividad'}</h3><p>Cada actividad puede tener uno o varios entregables</p></div><button class="ibtn" onclick="closeModal()">${ic('x')}</button></div>
+  <div class="md-b"><div class="fld"><label>Objetivo</label><select class="sel inp" id="fa-o">${DB.objs.map(o=>`<option value="${o.id}" ${(a?a.obj:obj)===o.id?'selected':''}>${o.cod} · ${esc(o.corto)}</option>`).join('')}</select></div>
+  <div class="fld"><label>Actividad</label><textarea class="inp" id="fa-n">${esc(a?.nombre||'')}</textarea></div>
+  <div class="f2"><div class="fld"><label>Responsable</label><input class="inp" id="fa-r" list="dl-r" value="${esc(a?.responsable||resp[0]||'')}"><datalist id="dl-r">${resp.map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div><div class="fld"><label>Driver de valor agregado <span class="muted">(opcional)</span></label><input class="inp" id="fa-d" value="${esc(a?.driver||'')}"></div></div></div>
+  <div class="md-f">${a&&!entsOfA(a.id).length?`<button class="btn bad" style="margin-right:auto" onclick="delAct(${a.id})">${ic('trash','sm')}Eliminar</button>`:''}<button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn pri" onclick="saveAct(${id||0})">${ic('check','sm')}Guardar</button></div>`,{w:600})}
+function saveAct(id){const n=$('#fa-n').value.trim(),r=$('#fa-r').value.trim(),o=+$('#fa-o').value,d=$('#fa-d').value.trim();if(!n||!r){toast('Complete la actividad y el responsable','bad');return}
+  if(id){Object.assign(getA(id),{nombre:n,responsable:r,obj:o,driver:d})}else{const k=Math.max(0,...DB.acts.map(a=>a.id))+1;DB.acts.push({id:k,cod:'ACT-'+String(k).padStart(2,'0'),obj:o,nombre:n,driver:d,responsable:r});UI.pl.open['o'+o]=true;UI.pl.open['a'+k]=true}
+  save();closeModal();rerender();toast(id?'Actividad actualizada':'Actividad creada')}
+function delAct(id){closeModal();confirmBox('Eliminar actividad','La actividad no tiene entregables asociados y se eliminará del plan.','Eliminar',()=>{DB.acts=DB.acts.filter(a=>a.id!==id);save();rerender();toast('Actividad eliminada')})}
+function formEnt(id,act){const e=id?getE(id):null;const resp=[...new Set(DB.ents.map(x=>x.responsable))];const A=e?getA(e.act):act?getA(act):null;
+  modal(`<div class="md-h"><div><h3>${e?'Editar entregable':'Nuevo entregable'}</h3><p>${e?'Los requisitos y periodos se ajustan en sus pestañas':'Defina la actividad, la periodicidad y los requisitos de cumplimiento'}</p></div><button class="ibtn" onclick="closeModal()">${ic('x')}</button></div>
+  <div class="md-b"><div class="fld"><label>Actividad</label><select class="sel inp" id="fe-a">${DB.objs.map(o=>`<optgroup label="${o.cod} · ${esc(o.corto)}">${actsOfO(o.id).map(a=>`<option value="${a.id}" ${A&&A.id===a.id?'selected':''}>${a.cod} · ${esc(a.nombre.length>80?a.nombre.slice(0,80)+'…':a.nombre)}</option>`).join('')}</optgroup>`).join('')}</select></div>
+  <div class="fld"><label>Entregable</label><input class="inp" id="fe-n" value="${esc(e?.nombre||'')}" placeholder="Ej. Acta de seguimiento"></div>
+  <div class="f2"><div class="fld"><label>Periodicidad</label>${e?`<div class="inp" style="display:flex;align-items:center;background:#FAFBFA">${e.periodicidad}</div>`:`<select class="sel inp" id="fe-f">${FREQ.map(f=>`<option>${f}</option>`).join('')}</select>`}</div><div class="fld"><label>Responsable</label><input class="inp" id="fe-r" list="dl-e" value="${esc(e?.responsable||A?.responsable||'')}"><datalist id="dl-e">${resp.map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div></div>
+  ${e?'':`<div class="fld"><label>Requisitos de cumplimiento <span class="muted">(uno por línea)</span></label><textarea class="inp" id="fe-q" style="min-height:110px">Contenido completo según la descripción del entregable\nCorresponde al periodo evaluado\nTiene fecha y responsable identificados</textarea></div>`}</div>
+  <div class="md-f"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn pri" onclick="saveEnt(${id||0})">${ic('check','sm')}Guardar</button></div>`,{w:620})}
+function saveEnt(id){const a=getA(+$('#fe-a').value),n=$('#fe-n').value.trim(),r=$('#fe-r').value.trim();if(!n||!r){toast('Complete el entregable y el responsable','bad');return}
+  if(id){const e=getE(id);if(e.act!==a.id){e.act=a.id;e.cod=nextCod(a)}e.nombre=n;e.responsable=r;logAdd(e.id,'Editó el entregable',n);save();closeModal();rerender();toast('Entregable actualizado');return}
+  const qs=$('#fe-q').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!qs.length){toast('Defina al menos un requisito','bad');return}
+  const k=Math.max(0,...DB.ents.map(e=>e.id))+1;const e={id:k,cod:nextCod(a),act:a.id,nombre:n,periodicidad:$('#fe-f').value,periodos:[],responsable:r,requisitos:qs.map((t,i)=>({id:i+1,texto:t,peso:1}))};
+  DB.ents.push(e);logAdd(k,'Creó el entregable',`${e.cod} · ${n}`);save();closeModal();UI.dt={id:k,tab:'pr'};location.hash='#/entregable/'+k;toast('Entregable creado. Asigne sus periodos.')}
+function nextCod(a){const n=a.cod.replace('ACT-','');let i=1;while(DB.ents.some(e=>e.cod===`ENT-${n}.${i}`))i++;return `ENT-${n}.${i}`}
+function delEnt(id){const e=getE(id);confirmBox('Eliminar entregable',`Se eliminará ${e.cod} con sus evidencias y evaluaciones.`,'Eliminar',()=>{DB.ents=DB.ents.filter(x=>x.id!==id);DB.ev=DB.ev.filter(x=>x.ent!==id);DB.evals=DB.evals.filter(x=>x.ent!==id);save();location.hash='#/entregables';toast('Entregable eliminado')})}
+
+function vCumplimiento(){
+  setHead('Análisis de cumplimiento');
+  const AN=DB.ents.map(e=>({e,A:an(e)}));const G=agg(DB.ents);
+  const dist=Object.keys(VER).map(k=>({k,n:AN.filter(x=>x.A.ver===k).length}));
+  const resp=[...new Set(DB.ents.map(e=>e.responsable))].map(r=>{const es=DB.ents.filter(e=>e.responsable===r);return {r,n:es.length,g:agg(es)}});
+  const fq=FREQ.map(f=>{const es=DB.ents.filter(e=>e.periodicidad===f);return {f,n:es.length,g:agg(es)}}).filter(x=>x.n);
+  const rq=[];DB.evals.forEach(v=>{const e=getE(v.ent);if(!e)return;e.requisitos.forEach(q=>{const r=v.res[q.id];if(r==='C'||!r)return;let x=rq.find(y=>y.e===e&&y.q===q);if(!x){x={e,q,N:0,P:0,per:[]};rq.push(x)}x[r]++;x.per.push(PK[v.per].c)})});
+  rq.sort((a,b)=>b.N-a.N||b.P-a.P);
+  const rank=AN.filter(x=>x.A.cons.length).sort((x,y)=>x.A.cf-y.A.cf);
+  $('#view').innerHTML=`
+  <div class="sec-t"><div><h2>Cumplimiento del plan</h2><p>Cada periodo se califica contra los requisitos del entregable: Cumple 100 %, Parcial 50 %, No cumple 0 %, ponderado por peso. Un periodo vencido sin evaluar cuenta como 0 %.</p></div><div class="tb-sp"></div><button class="btn sec" onclick="exportCsv()">${ic('down','sm')}Exportar análisis</button></div>
+  <div class="grid g-kpi" style="margin-bottom:18px">
+    ${kpi('Cumplimiento a la fecha',pct(G.cf),`${G.cn} periodos exigibles`,'shield',colRatio(G.cf))}
+    ${kpi('Avance del plan',pct(G.at),`${G.te} de ${G.tp} periodos evaluados`,'chart','var(--teal)')}
+    ${kpi('Brecha frente a lo programado',G.pp!=null&&G.at!=null?Math.max(0,Math.round((G.pp-G.at)*100))+' pts':'—','Programado a la fecha menos avance','alert','var(--red)')}
+    ${kpi('Requisitos no cumplidos',rq.reduce((s,x)=>s+x.N,0),`${rq.reduce((s,x)=>s+x.P,0)} cumplidos parcialmente`,'x','var(--bad)')}
+    ${kpi('Sin programar',dist.find(d=>d.k==='sin').n,'Entregables sin periodos asignados','cal','var(--mute)')}
+  </div>
+  <div class="grid g-11" style="margin-bottom:18px">
+    <div class="card"><div class="card-h"><div><h3>Distribución de entregables</h3><p>${DB.ents.length} entregables según el análisis de cumplimiento</p></div></div><div class="card-b">
+      <div class="stack">${dist.filter(d=>d.n).map(d=>`<i style="width:${d.n/DB.ents.length*100}%;background:${VER[d.k].col}" title="${VER[d.k].l}: ${d.n}"></i>`).join('')}</div>
+      <div class="lgd">${dist.map(d=>`<span><i style="background:${VER[d.k].col}"></i>${VER[d.k].l} <b>${d.n}</b></span>`).join('')}</div>
+      <div style="margin-top:20px" class="small muted"><b style="color:var(--ink2)">Por periodicidad</b></div>
+      <table class="t" style="margin-top:6px"><thead><tr><th>Periodicidad</th><th class="c">Entregables</th><th class="c">Periodos</th><th style="min-width:130px">Cumplimiento</th></tr></thead><tbody>${fq.map(x=>`<tr><td>${freqTag(x.f)}</td><td class="c">${x.n}</td><td class="c">${x.g.te}/${x.g.tp}</td><td>${barH(x.g.cf,colRatio(x.g.cf))}</td></tr>`).join('')}</tbody></table>
+    </div></div>
+    <div class="card"><div class="card-h"><div><h3>Requisitos con incumplimiento</h3><p>Requisitos calificados como No cumple o Parcial en las evaluaciones</p></div></div>
+      ${rq.length?`<div class="tw"><table class="t"><thead><tr><th>Entregable</th><th style="min-width:220px">Requisito</th><th class="c">No cumple</th><th class="c">Parcial</th><th>Periodos</th></tr></thead><tbody>${rq.slice(0,10).map(x=>`<tr class="click" onclick="location.hash='#/entregable/${x.e.id}'"><td><span class="code">${x.e.cod}</span></td><td class="small">${esc(x.q.texto)}</td><td class="c"><b style="color:var(--bad)">${x.N}</b></td><td class="c"><b style="color:var(--warn)">${x.P}</b></td><td class="small muted">${x.per.join(', ')}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty">${ic('check')}<div>No hay requisitos incumplidos</div></div>`}</div>
+  </div>
+  <div class="card" style="margin-bottom:18px"><div class="card-h"><div><h3>Cumplimiento por objetivo y actividad</h3><p>Consolidado de los entregables de cada actividad</p></div></div>
+    <div class="tw"><table class="t"><thead><tr><th style="min-width:300px">Objetivo / actividad</th><th class="c">Entregables</th><th class="c">Periodos evaluados</th><th class="c">Vencidos sin evidencia</th><th style="min-width:150px">Cumplimiento</th><th style="min-width:150px">Avance</th></tr></thead><tbody>${DB.objs.map(o=>{const g=agg(entsOfO(o.id));return `<tr class="grp-o"><td><b>${o.cod}</b> · <b style="color:var(--ink)">${esc(o.corto)}</b></td><td class="c"><b>${entsOfO(o.id).length}</b></td><td class="c"><b>${g.te}/${g.tp}</b></td><td class="c"><b>${g.vs}</b></td><td>${barH(g.cf,colRatio(g.cf))}</td><td>${barH(g.at)}</td></tr>`+actsOfO(o.id).filter(a=>entsOfA(a.id).length).map(a=>{const ga=agg(entsOfA(a.id));return `<tr><td style="padding-left:30px"><span class="code">${a.cod}</span> <span class="small">${esc(a.nombre)}</span></td><td class="c">${entsOfA(a.id).length}</td><td class="c">${ga.te}/${ga.tp}</td><td class="c">${ga.vs||''}</td><td>${barH(ga.cf,colRatio(ga.cf))}</td><td>${barH(ga.at)}</td></tr>`}).join('')}).join('')}</tbody></table></div></div>
+  <div class="grid g-11">
+    <div class="card"><div class="card-h"><div><h3>Entregables con periodos exigibles</h3><p>Ordenados de menor a mayor cumplimiento</p></div></div>
+      <div class="tw"><table class="t"><thead><tr><th>Código</th><th style="min-width:220px">Entregable</th><th style="min-width:140px">Cumplimiento</th><th>Análisis</th></tr></thead><tbody>${rank.length?rank.map(({e,A})=>`<tr class="click" onclick="location.hash='#/entregable/${e.id}'"><td><span class="code">${e.cod}</span></td><td><div class="ttl">${esc(e.nombre)}</div><div class="sub">${freqTag(e.periodicidad)} ${A.evP.length}/${A.per.length} evaluados</div></td><td>${barH(A.cf,colRatio(A.cf))}</td><td>${verTag(A.ver)}</td></tr>`).join(''):`<tr><td colspan="4"><div class="empty">Sin periodos exigibles</div></td></tr>`}</tbody></table></div></div>
+    <div class="card"><div class="card-h"><div><h3>Cumplimiento por responsable</h3><p>Entregables a cargo y resultado de sus evaluaciones</p></div></div>
+      <div class="tw"><table class="t"><thead><tr><th>Responsable</th><th class="c">Entregables</th><th style="min-width:140px">Cumplimiento</th><th style="min-width:140px">Avance</th></tr></thead><tbody>${resp.map(r=>`<tr><td style="font-weight:600;min-width:180px">${esc(r.r)}</td><td class="c">${r.n}</td><td>${barH(r.g.cf,colRatio(r.g.cf))}</td><td>${barH(r.g.at)}</td></tr>`).join('')}</tbody></table></div></div>
+  </div>`;
+}
+function exportCsv(){
+  const H=['Objetivo','Actividad','Código entregable','Entregable','Responsable','Periodicidad','Periodo','Rango','Programado','Estado','Evidencias','Cumplimiento del periodo','Requisitos cumplidos','Requisitos parciales','Requisitos no cumplidos','Observación','Cumplimiento del entregable','Análisis del entregable'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const rows=[];
+  DB.ents.forEach(e=>{const a=getA(e.act),o=getO(a.obj),A=an(e);const ks=sortP([...new Set([...A.per,...A.evs.map(x=>x.per),...A.evals.map(x=>x.per)])]);
+    const base=[o.cod+' '+o.corto,a.cod+' '+a.nombre,e.cod,e.nombre,e.responsable,e.periodicidad];
+    if(!ks.length)rows.push([...base,'','','No','Sin programar',0,'','','','','',pct(A.cf),VER[A.ver].l]);
+    ks.forEach(k=>{const s=perState(e,k),v=s.ev;const c=v?Object.values(v.res):[];rows.push([...base,s.p.l,s.p.r,s.prog?'Sí':'No',s.st?ST_L[s.st]:'Sin programar',s.evs.length,v?pct(v.score):'',c.filter(x=>x==='C').length||'',c.filter(x=>x==='P').length||'',c.filter(x=>x==='N').length||'',v?v.obs:'',pct(A.cf),VER[A.ver].l])})});
+  const csv='﻿'+[H,...rows].map(r=>r.map(q).join(';')).join('\r\n');
+  const b=new Blob([csv],{type:'text/csv;charset=utf-8'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=`Analisis_cumplimiento_PDT_MC_2027_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(l);l.click();l.remove();toast('Análisis exportado')}
+
+function modal(html,o={}){$('#modal-root').innerHTML=`<div class="ov" onmousedown="if(event.target===this)closeModal()"><div class="md" style="max-width:${o.w||520}px">${html}</div></div>`}
+function closeModal(){$('#modal-root').innerHTML=''}
+function confirmBox(t,x,ok,fn,kind){modal(`<div class="md-h"><span class="ai ${kind==='ok'?'t-ok':'t-bad'}" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none">${ic(kind==='ok'?'check':'alert')}</span><div><h3>${esc(t)}</h3><p style="font-size:13.5px;color:var(--ink2);margin-top:6px">${esc(x)}</p></div></div><div class="md-f"><button class="btn sec" onclick="closeModal()">Cancelar</button><button class="btn ${kind==='ok'?'ok':'pri'}" id="cf-ok" style="${kind==='ok'?'':'background:var(--bad)'}">${esc(ok)}</button></div>`,{w:460});$('#cf-ok').onclick=()=>{closeModal();fn()}}
+function toast(m,t='ok'){const d=document.createElement('div');d.className='toast '+(t==='bad'?'bad':'');d.innerHTML=ic(t==='bad'?'alert':'check')+'<span>'+esc(m)+'</span>';$('#toasts').appendChild(d);setTimeout(()=>{d.style.transition='.3s';d.style.opacity=0},3200);setTimeout(()=>d.remove(),3600)}
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeModal()});
+
+load();
+try{const s=JSON.parse(sessionStorage.getItem('plantrack_ses')||'null');if(s)startSession(s)}catch(e){}
+</script>
+</body>
+</html>
